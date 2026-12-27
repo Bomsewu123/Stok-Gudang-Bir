@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b35">
+<title>STOK GUDANG PT BINTANG BALI INDAH</title>
+<style>
+:root{--green:#b51f2b;--green2:#e0a21a;--mint:#fff0d5;--bg:#fff8ef;--ink:#29221f;--muted:#786b64;--line:#f0d9c8;--red:#b83d3d;--gold:#e0a21a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#a91525,#d52b32 58%,#efad28);color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #173d3525}
+header h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:#d5e8e1;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px 12px 90px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;position:sticky;top:80px;background:var(--bg);z-index:4}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:9px 13px;color:var(--green);font-weight:650}
+.tabs button.active{background:linear-gradient(120deg,#b51f2b,#d52b32);color:white;border-color:#b51f2b}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 4px 14px #9b392012}
+.card h2{font-size:16px;margin:0 0 12px;color:var(--green)}.card h3{font-size:14px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 4px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #cfdad5;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #a8d3c5;border-color:var(--green2)}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:9px;background:linear-gradient(120deg,#b51f2b,#d52b32);color:white;padding:10px 13px;font-weight:650}.btn.secondary{background:var(--mint);color:var(--green)}.btn.danger{background:#faeaea;color:var(--red)}.btn.small{padding:7px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:11px}.stat b{display:block;font-size:20px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:620px;background:white;font-size:12px}.report-person{display:inline-block;padding:2px 0}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#fff0d5;color:#8d1b25;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:20px;padding:3px 7px;font-size:11px;background:#ffe4b3;color:#8d1b25;font-weight:700}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.itemrow{display:grid;grid-template-columns:1fr 90px 80px;gap:7px;align-items:end;border-bottom:1px solid var(--line);padding:9px 0}
+.itemrow:last-child{border:0}
+.tag-section{margin:12px 0 18px}.tag-section h3{margin:0 0 8px}.tag-bir th{background:#fbe1e3;color:#98202b}.tag-air th{background:#dcefff;color:#155b91}.tag-minyak th{background:#fff0c9;color:#94610b}.tag-bir .pill{background:#f8d8dc;color:#98202b}.tag-air .pill{background:#dcefff;color:#155b91}.tag-minyak .pill{background:#fff0c9;color:#94610b}.tag-bir .changed-stock{background:#fff0f1!important;box-shadow:inset 4px 0 #bd2633}.tag-air .changed-stock{background:#edf7ff!important;box-shadow:inset 4px 0 #2584c7}.tag-minyak .changed-stock{background:#fff8e5!important;box-shadow:inset 4px 0 #d69a1d}.entry{border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0}
+.entryhead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.smallmuted{font-size:11px;color:var(--muted)}
+.balance{font-weight:750;color:var(--green)}
+.neg{color:var(--red)!important}
+.changed-stock{background:#fff2d9!important;box-shadow:inset 4px 0 #e2a324}
+.changed-stock td{font-weight:750}
+.changed-stock td.num{font-size:14px;color:#8d1b25}
+.changed-stock td .smallmuted{font-size:11px;font-weight:700;color:#9a6411}
+.report-section td{background:#fff0d5!important;color:#8d1b25;font-weight:800;letter-spacing:.3px}
+.report-person{font-weight:750;color:#302522}
+.editing-note{color:#9b6815;font-size:12px;font-weight:700}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:6}
+footer span{font-size:11px;color:var(--muted)}
+@media(min-width:720px){main{padding:20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{top:78px}.statgrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stat b{font-size:17px}}
+@media print{header,.tabs,footer,.no-print{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{display:block!important;page-break-after:always}.card{box-shadow:none;break-inside:avoid}}
+
+.comparison-table{min-width:900px}
+.comparison-table th,.comparison-table td{vertical-align:middle}
+.comparison-table .qty-cell{min-width:118px}
+.check-input{width:100%;min-width:74px;padding:7px 6px;text-align:right;font-size:12px}
+.qty-pair{display:grid;grid-template-columns:1fr;gap:4px}
+.qty-pair small{display:block;text-align:right;color:var(--muted);font-size:10px}
+.diff-good{background:#e8f6ed;color:#176b38;font-weight:800}
+.diff-short{background:#fde8e8;color:#a51f2b;font-weight:800}
+.diff-over{background:#fff2d4;color:#8a5a00;font-weight:800}
+.check-status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:750}
+.tag-bir .comparison-table th{background:#fbe1e3;color:#98202b}
+.tag-air .comparison-table th{background:#dcefff;color:#155b91}
+.tag-minyak .comparison-table th{background:#fff0c9;color:#94610b}
+
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.05px}
+h1,h2,h3,button{letter-spacing:.1px}
+input,select,textarea,table{font-family:inherit}
+.card h2{font-size:17px;font-weight:750;letter-spacing:-.2px}
+label{font-size:12px;font-weight:700;letter-spacing:.15px}
+table{font-size:13px;line-height:1.5}
+th{font-size:12px;font-weight:750;letter-spacing:.2px}
+td{padding:10px 11px}
+.check-input{font-size:13px;font-weight:650;border-radius:8px}
+.comparison-table{min-width:760px}
+.comparison-table .qty-cell{min-width:118px}
+.diff-live{font-size:15px;font-weight:850}
+.diff-note{min-width:150px;font-size:12px}
+.condition-table{min-width:720px}
+.condition-table input{min-width:100px}
+
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 18px;min-height:104px}
+.brand{display:flex;align-items:center;gap:13px;min-width:260px}
+.brand-star{width:54px;height:54px;flex:0 0 54px;filter:drop-shadow(0 2px 2px #6b1c1c55)}
+.brand-copy h1{font-size:clamp(17px,2vw,23px);font-weight:850;letter-spacing:.45px;line-height:1.2;margin:0 0 5px;color:#fff}
+.brand-copy p{margin:0}
+.brand-copy .creator{font-size:12px;font-weight:750;color:#fff3c4;margin-bottom:3px}
+.brand-copy .tagline{font-size:11px;color:#ffe9dd}
+.header-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex-wrap:wrap;max-width:590px}
+.header-btn{border:1px solid #ffffff88;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:750;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px #5b151522}
+.header-btn.drive{background:#ffdf62;color:#553b00;border-color:#ffe99a}
+.header-btn.drive-light{background:#fff;color:#9d1e29}
+.header-btn.offline{background:#a71928;color:#fff}
+.header-btn.offline-light{background:#fff4df;color:#9d1e29}
+.header-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+@media(max-width:900px){.app-header{align-items:flex-start;flex-direction:column;gap:10px}.header-actions{justify-content:flex-start;max-width:none}.tabs{top:0}}
+@media(max-width:560px){.app-header{padding:12px}.brand-star{width:42px;height:42px;flex-basis:42px}.brand-copy h1{font-size:16px}.header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.header-btn{white-space:normal;min-height:42px;padding:8px 7px}.tabs{top:0}}
+
+
+.stock-extra-card{margin-top:14px;border-top:3px solid #e0a21a}
+.stock-extra-card h2{margin-bottom:6px}
+.stock-extra-card tfoot th{background:#fff4df;color:#7c2a24}
+.stock-extra-card .tablewrap{margin-top:8px}
+
+
+
+/* =========================================================
+   RESPONSIVE MOBILE LAYOUT
+   Aturan ini hanya mengubah presentasi; seluruh ID, form,
+   struktur data, dan logika aplikasi tetap dipertahankan.
+   ========================================================= */
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-padding-top:76px;
+}
+body{
+  min-width:320px;
+  overflow-x:hidden;
+}
+img,svg,canvas{
+  max-width:100%;
+}
+main{
+  width:100%;
+  min-width:0;
+}
+.panel,.card,.field,.entry,.tablewrap{
+  min-width:0;
+}
+.tablewrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-inline:contain;
+}
+.tablewrap table{
+  width:max-content;
+  min-width:100%;
+}
+input,select,textarea{
+  min-height:42px;
+  max-width:100%;
+  font-size:16px; /* mencegah auto-zoom pada iPhone */
+}
+textarea{
+  min-height:88px;
+  resize:vertical;
+}
+button,.btn,.header-btn{
+  touch-action:manipulation;
+}
+button:focus-visible,.btn:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #e0a21a;
+  outline-offset:2px;
+}
+.actions>*{
+  max-width:100%;
+}
+.tabs{
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+}
+.tabs button{
+  flex:0 0 auto;
+  min-height:40px;
+}
+.stat{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.stat b{
+  overflow-wrap:anywhere;
+}
+.itemrow{
+  min-width:0;
+}
+@media(max-width:720px){
+  html{scroll-padding-top:68px}
+  header.app-header{
+    position:relative;
+    min-height:0;
+    padding:13px 14px 12px;
+    gap:12px;
+  }
+  .brand{
+    min-width:0;
+    width:100%;
+    gap:10px;
+  }
+  .brand-copy{
+    min-width:0;
+  }
+  .brand-copy h1{
+    font-size:clamp(15px,4vw,19px);
+    line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  .brand-copy .creator{
+    font-size:11px;
+  }
+  .brand-copy .tagline{
+    font-size:11px;
+    line-height:1.35;
+  }
+  .header-actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    max-width:none;
+  }
+  .header-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-width:0;
+    min-height:42px;
+    padding:8px 7px;
+    white-space:normal;
+    text-align:center;
+    line-height:1.25;
+    font-size:11px;
+  }
+  main{
+    padding:10px 10px calc(76px + env(safe-area-inset-bottom));
+  }
+  .tabs{
+    position:sticky;
+    top:0;
+    z-index:8;
+    gap:6px;
+    margin:0 -10px 10px;
+    padding:8px 10px 10px;
+    background:var(--bg);
+    border-bottom:1px solid #f0d9c8;
+    box-shadow:0 3px 8px #3920180d;
+  }
+  .tabs button{
+    padding:9px 12px;
+    font-size:12px;
+  }
+  .card{
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:12px;
+  }
+  .card h2{
+    font-size:16px;
+    line-height:1.3;
+    margin-bottom:10px;
+  }
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .field.full{
+    grid-column:1/-1;
+  }
+  label{
+    font-size:12px;
+    line-height:1.35;
+  }
+  .statgrid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .stat{
+    padding:10px;
+  }
+  .stat b{
+    font-size:19px;
+    line-height:1.2;
+  }
+  .stat span{
+    display:block;
+    font-size:11px;
+    line-height:1.3;
+  }
+  .actions{
+    gap:7px;
+  }
+  .actions button,.actions .btn{
+    min-height:40px;
+  }
+  .entry{
+    padding:10px;
+    margin:8px 0;
+  }
+  .entryhead{
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .itemrow{
+    grid-template-columns:minmax(0,1fr) 76px 78px;
+    gap:6px;
+  }
+  .comparison-table,
+  .condition-table{
+    max-width:none;
+  }
+  footer{
+    min-height:42px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+}
+@media(max-width:480px){
+  main{
+    padding-left:8px;
+    padding-right:8px;
+  }
+  .tabs{
+    margin-left:-8px;
+    margin-right:-8px;
+    padding-left:8px;
+    padding-right:8px;
+  }
+  .grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+  }
+  .field.full{
+    grid-column:auto;
+  }
+  .statgrid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .stat b{
+    font-size:18px;
+  }
+  .card{
+    padding:11px;
+  }
+  .itemrow{
+    grid-template-columns:minmax(0,1fr) 68px 72px;
+    gap:5px;
+  }
+  .itemrow input,.itemrow select{
+    padding:8px 6px;
+    min-width:0;
+  }
+  .actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .actions>*{
+    width:100%;
+    min-width:0;
+    white-space:normal;
+    line-height:1.25;
+  }
+  .actions>*:only-child{
+    grid-column:1/-1;
+  }
+  .btn{
+    padding:10px 9px;
+    font-size:13px;
+  }
+  .hint{
+    font-size:11px;
+    line-height:1.45;
+  }
+  .smallmuted{
+    overflow-wrap:anywhere;
+  }
+}
+@media(max-width:360px){
+  .brand-star{
+    width:34px;
+    height:34px;
+    flex-basis:34px;
+  }
+  .brand-copy h1{
+    font-size:14px;
+  }
+  .header-actions{
+    grid-template-columns:1fr 1fr;
+  }
+  .header-btn{
+    font-size:10px;
+    padding:7px 5px;
+  }
+  .stat{
+    padding:8px;
+  }
+  .stat b{
+    font-size:16px;
+  }
+  .itemrow{
+    grid-template-columns:minmax(0,1fr) 62px 66px;
+  }
+}
+/* Tablet: gunakan ruang lebih lega tanpa membuat form terlalu lebar. */
+@media(min-width:721px) and (max-width:1024px){
+  main{
+    max-width:100%;
+    padding:16px 14px 90px;
+  }
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .header-actions{
+    max-width:100%;
+  }
+}
+/* Tabel laporan tetap utuh dan dapat digeser, bukan mengecilkan kolom
+   sampai teks dan angka sulit dibaca di layar kecil. */
+@media(max-width:720px){
+  table{
+    font-size:12px;
+  }
+  th,td{
+    padding:8px 9px;
+  }
+  .comparison-table th,.comparison-table td{
+    padding:7px 8px;
+  }
+  .check-input{
+    min-width:76px;
+    min-height:38px;
+    font-size:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
+
+
+/* Overlay proses Google Drive */
+#driveLoadingOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,25,22,.58);backdrop-filter:blur(3px)}
+#driveLoadingOverlay.show{display:flex}
+.drive-loading-card{width:min(340px,100%);background:#fff;border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 18px 60px #0004;color:#29221f}
+.drive-spinner{width:54px;height:54px;margin:0 auto 16px;border:5px solid #f2dfd5;border-top-color:#b51f2b;border-right-color:#e0a21a;border-radius:50%;animation:driveSpin .8s linear infinite}
+@keyframes driveSpin{to{transform:rotate(360deg)}}
+.drive-loading-title{font-size:16px;font-weight:800;margin-bottom:5px}
+.drive-loading-desc{font-size:13px;color:#786b64}
+body.drive-busy{overflow:hidden}
+
+</style>
+</head>
+<body>
+<div id="driveLoadingOverlay" role="status" aria-live="polite" aria-label="Memproses Google Drive">
+ <div class="drive-loading-card">
+  <div class="drive-spinner"></div>
+  <div class="drive-loading-title" id="driveLoadingTitle">Menghubungkan ke Google Drive...</div>
+  <div class="drive-loading-desc" id="driveLoadingDesc">Mohon tunggu, jangan tutup halaman ini.</div>
+ </div>
+</div>
+<header class="app-header">
+  <div class="brand">
+    <svg class="brand-star" viewBox="0 0 100 100" role="img" aria-label="Logo bintang kuning">
+      <path d="M50 5 L61.5 36.5 L95 37.5 L68.5 58 L78 91 L50 71.5 L22 91 L31.5 58 L5 37.5 L38.5 36.5 Z" fill="#FFD43B" stroke="#FFF1A6" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-copy">
+      <h1>STOK GUDANG PT BINTANG BALI INDAH</h1>
+      <p class="creator">Aplikasi buatan Bombang Sewu Ramon Bradah</p>
+      <p class="tagline">Pencatatan stok harian • barang masuk & keluar • sopir & helper</p>
+    </div>
+  </div>
+  <div class="header-actions no-print">
+    <button type="button" class="header-btn drive" id="saveDriveBtn" title="Simpan backup JSON langsung ke folder Google Drive">☁ Simpan di Data Drive</button>
+    <button type="button" class="header-btn drive-light" id="loadDriveBtn" title="Muat backup JSON langsung dari folder Google Drive">↧ Muat Data Drive</button>
+    <button type="button" class="header-btn offline" id="saveOfflineBtn">↓ Simpan JSON Offline</button>
+    <button type="button" class="header-btn offline-light" id="loadOfflineBtn">↑ Muat JSON Offline</button>
+  </div>
+</header>
+<main>
+<div class="tabs no-print">
+<button class="active" data-tab="harian">Stok Harian</button><button data-tab="transaksi">Catat Transaksi</button><button data-tab="armada">Sopir & Helper</button><button data-tab="barang">Daftar Barang</button><button data-tab="rekap">Rekap Laporan</button><button data-tab="piutang">Peminjam / Belum Bayar</button><button data-tab="perbandingan">Perbandingan Stok</button><button data-tab="kondisi">Kondisi Stok</button><button data-tab="backup">Simpan & Muat JSON</button>
+</div>
+
+<section id="harian" class="panel active">
+<div class="card">
+<h2>Hari kerja</h2><div class="grid">
+<div class="field"><label>Tanggal</label><input type="date" id="tanggal"></div>
+<div class="field"><label>Nama gudang / lokasi</label><input id="lokasi" value="Gudang Bintang"></div>
+</div><p class="hint">Pilih tanggal untuk melihat dan mencatat aktivitas pada hari tersebut.</p>
+</div>
+<div class="statgrid">
+<div class="stat"><b id="statJenis">0</b><span>Jenis barang</span></div>
+<div class="stat"><b id="statStok">0</b><span>Total angka stok tercatat</span></div>
+<div class="stat"><b id="statKeluar">0</b><span>Keluar hari ini</span></div>
+</div>
+<div class="card"><h2>Posisi stok hari ini</h2><div id="outgoingSummary"></div><div id="stokTable"></div><p class="hint">Stok tersedia dihitung otomatis: stok awal + barang masuk + kembali isi + penyesuaian masuk − barang keluar − penjualan kantor − titipan yang sudah dikirim.</p></div>
+<div class="card"><h2>Ringkasan aktivitas</h2><div id="aktivitasRingkas"></div></div>
+</section>
+
+<section id="transaksi" class="panel">
+<div class="card" id="trxFormCard">
+<h2>Tambah transaksi stok</h2>
+<div class="grid">
+<div class="field"><label>Tanggal transaksi</label><input type="date" id="trxDate"></div>
+<div class="field"><label>Jenis transaksi</label><select id="trxType">
+<option value="masuk">Barang masuk / bongkaran</option><option value="kembali">Kembali isi</option><option value="keluar">Dibawa sopir / sales</option><option value="kantor">Penjualan kantor (Star Mart)</option><option value="titipan">Barang titipan masuk gudang</option><option value="kirimTitipan">Titipan dikirim / keluar</option><option value="adjustIn">Penyesuaian tambah stok</option><option value="adjustOut">Penyesuaian kurang stok</option><option value="lainnya">Transaksi lainnya (pembeli / pembawa)</option>
+</select></div>
+<div class="field"><label>Barang utama yang dibawa</label><select id="trxItem"></select></div>
+<div class="field"><label>Jumlah</label><input type="text" inputmode="decimal" class="numfmt" id="trxQty" min="0.01" step="0.01" placeholder="0"></div>
+<div class="field"><label>Satuan barang</label><select id="trxUnit"><option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option><option value="Barel">Barel</option><option value="Pack">Pack</option></select></div>
+<div class="field" id="driverField"><label>Sopir / sales</label><select id="trxDriver"></select></div>
+<div class="field" id="helperField"><label>Helper (otomatis dari default, bisa diganti)</label><input id="trxHelper" placeholder="Nama helper"></div>
+<div class="field" id="otherNameField"><label>Nama pembeli / pembawa / pihak terkait</label><input id="trxOwner" placeholder="Isi nama orang atau toko"></div>
+<div class="field" id="otherDirectionField" style="display:none"><label>Pergerakan stok</label><select id="trxDirection"><option value="out">Barang keluar (mengurangi stok)</option><option value="in">Barang masuk (menambah stok)</option></select></div>
+<div class="field full" id="carryTitipanCheckField" style="display:none"><label><input type="checkbox" id="carryTitipan" style="width:auto;margin-right:7px"> Sekaligus membawa barang titipan pelanggan</label><p class="hint">Barang utama di atas dan barang titipan dicatat terpisah. Contoh: pesanan 10 dus + titipan milik pelanggan 5 dus.</p></div>
+<div class="field full" id="carryTitipanSelectField" style="display:none">
+<label>Pilih titipan berdasarkan pemilik</label><select id="carryTitipanSelect"></select>
+</div>
+<div class="field" id="carryTitipanProductField" style="display:none"><label>Jenis barang titipan</label><input id="carryTitipanProduct" readonly placeholder="Otomatis mengikuti catatan titipan"></div>
+<div class="field" id="carryTitipanAvailableField" style="display:none"><label>Sisa titipan di gudang</label><input id="carryTitipanAvailable" readonly placeholder="—"></div>
+<div class="field" id="carryTitipanQtyField" style="display:none"><label>Jumlah titipan yang dibawa</label><input type="text" inputmode="decimal" class="numfmt" id="carryTitipanQty" placeholder="Contoh: 5"></div>
+<div class="field full"><label>Catatan</label><input id="trxNote" placeholder="Contoh: bongkaran perusahaan lain, retur, tujuan kirim..."></div>
+</div>
+<div class="actions"><button class="btn" id="saveTrx">Simpan transaksi</button><button class="btn secondary" id="resetTrx">Kosongkan</button><span id="trxEditNote" class="editing-note" style="display:none">Mode edit transaksi</span></div>
+<p class="hint">Barang titipan tetap dihitung sebagai stok fisik gudang, tetapi ditandai sebagai titipan agar tidak tercampur dengan stok milik gudang.</p>
+</div>
+<div class="card"><h2>Transaksi tanggal terpilih</h2><div id="trxList"></div></div>
+</section>
+
+<section id="armada" class="panel">
+<div class="card"><h2>Tambah sopir / sales dan helper</h2><div class="grid">
+<div class="field"><label>Nama sopir / sales</label><input id="personName" placeholder="Nama"></div>
+<div class="field"><label>Peran</label><select id="personRole"><option value="Sopir">Sopir</option><option value="Sales">Sales</option></select></div>
+<div class="field"><label>Helper (opsional)</label><input id="personHelper" placeholder="Nama helper"></div>
+<div class="field"><label>Default barang yang dibawa (opsional)</label><select id="personItem"></select></div>
+<div class="field"><label>Default jumlah</label><input id="personQty" type="number" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label>Satuan default</label><select id="personUnit"><option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option><option value="Barel">Barel</option><option value="Pack">Pack</option></select></div>
+</div><div class="actions"><button class="btn" id="savePerson">Tambah ke daftar</button><button class="btn secondary" id="cancelPersonEdit" style="display:none">Batal edit</button></div></div>
+<div class="card"><h2>Daftar sopir, sales & helper</h2><div id="peopleList"></div></div>
+</section>
+
+<section id="barang" class="panel">
+<div class="card"><h2>Tambah jenis barang</h2><div class="grid">
+<div class="field"><label>Nama barang</label><input id="itemName" placeholder="Contoh: Bintang Bremer"></div>
+<div class="field"><label>Kode / kolom rekap</label><input id="itemCode" placeholder="Contoh: BB"></div>
+<div class="field"><label>Tag barang</label><select id="itemTag"><option value="Bir">Bir</option><option value="Air">Air</option><option value="Minyak">Minyak</option></select></div>
+<div class="field"><label>Jenis satuan barang</label><select id="itemUnit"><option value="Dus">Dus</option><option value="Barel">Barel</option><option value="Pack">Pack</option></select></div>
+<div class="field"><label>Stok awal (Dus / Barel / Pack)</label><input type="text" inputmode="decimal" class="numfmt" id="itemStartQty" placeholder="0"></div>
+<div class="field" id="itemStartPcsWrap"><label>Stok awal bijian / picisan</label><input type="text" inputmode="decimal" class="numfmt" id="itemStartPcs" placeholder="0"></div>
+</div><div class="actions"><button class="btn" id="saveItem">Tambah barang</button><button class="btn secondary" id="cancelItemEdit" style="display:none">Batal edit</button></div><p class="hint">Tag barang memisahkan stok menjadi Bir, Air, dan Minyak. Barang satuan Dus memiliki stok Dus dan bijian/picisan secara terpisah; Barel dan Pack hanya memakai satuan masing-masing.</p></div>
+<div class="card"><h2>Daftar barang & edit stok awal</h2><div id="itemsList"></div></div>
+</section>
+
+<section id="rekap" class="panel">
+<div class="card">
+<h2>Rekap harian seperti lembar stok</h2><div class="grid">
+<div class="field"><label>Tanggal rekap</label><input type="date" id="reportDate"></div>
+<div class="field"><label>Nama lokasi</label><input id="reportLocation" value="Gudang Bintang"></div>
+</div><div class="actions no-print"><button class="btn" id="makeReport">Perbarui rekap</button><button class="btn secondary" id="printReport">Cetak / Simpan PDF</button><button class="btn secondary" id="csvReport">Unduh CSV</button></div>
+<p class="hint">Kolom barang mengikuti kode/nama yang Anda atur. Baris transaksi menampilkan Star Mart, sopir, sales, barang masuk, kembali isi, dan titipan.</p>
+</div>
+<div id="reportArea"></div>
+</section>
+
+<section id="piutang" class="panel">
+<div class="card" id="titipanFormCard"><h2>Catat titipan pelanggan (barang masih di gudang)</h2>
+<div class="grid">
+<div class="field"><label>Tanggal titipan</label><input type="date" id="titipanDate"></div>
+<div class="field"><label>Nama pemilik titipan</label><input id="titipanPerson" placeholder="Nama orang / toko"></div>
+<div class="field"><label>Barang</label><select id="titipanItem"></select></div>
+<div class="field"><label>Jumlah titipan</label><input type="text" inputmode="decimal" class="numfmt" id="titipanQty" placeholder="0"></div>
+<div class="field"><label>Satuan</label><select id="titipanUnit"><option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option><option value="Barel">Barel</option><option value="Pack">Pack</option></select></div>
+<div class="field"><label>Catatan</label><input id="titipanNote" placeholder="Contoh: barang milik toko yang belum dikirim"></div>
+</div><div class="actions"><button class="btn" id="saveTitipan">Simpan titipan</button><button class="btn secondary" id="cancelTitipanEdit" style="display:none" type="button">Batal edit</button></div>
+<p class="hint">Titipan hanya mencatat barang milik pelanggan yang dititipkan di gudang, tidak menambah stok milik gudang. Saat barang diambil/dikirim, catat pengambilan titipan agar stok dan sisa titipan otomatis berkurang.</p>
+</div>
+<div class="card"><h2>Daftar titipan yang masih berada di gudang</h2><div id="titipanList"></div></div>
+<div class="card" id="loanFormCard"><h2>Catat barang dipinjam / belum dibayar</h2>
+<div class="grid">
+<div class="field"><label>Tanggal</label><input type="date" id="loanDate"></div>
+<div class="field"><label>Nama peminjam / pelanggan</label><input id="loanPerson" placeholder="Nama orang / toko"></div>
+<div class="field"><label>Barang</label><select id="loanItem"></select></div>
+<div class="field"><label>Jumlah</label><input type="text" inputmode="decimal" class="numfmt" min="0.01" step="0.01" id="loanQty" placeholder="0"></div>
+<div class="field"><label>Satuan barang</label><select id="loanUnit"><option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option><option value="Barel">Barel</option><option value="Pack">Pack</option></select></div>
+<div class="field"><label>Harga total / nilai tagihan (Rp)</label><input type="text" inputmode="decimal" class="numfmt" min="0" step="1" id="loanAmount" placeholder="0"></div>
+<div class="field"><label>Sudah dibayar (Rp)</label><input type="text" inputmode="decimal" class="numfmt" min="0" step="1" id="loanPaid" value="0"></div>
+<div class="field"><label>Catatan</label><input id="loanNote" placeholder="Janji bayar, nomor nota, dll."></div>
+</div><div class="actions"><button class="btn" id="saveLoan">Simpan peminjaman</button><button class="btn secondary" id="cancelLoanEdit" style="display:none" type="button">Batal edit</button></div>
+<p class="hint">Barang yang dipinjam langsung mengurangi stok tersedia. Nilai tagihan dan pembayaran dicatat terpisah agar sisa piutang terlihat.</p>
+</div>
+<div class="card"><h2>Daftar peminjam dan sisa pembayaran</h2><div id="loanList"></div></div>
+</section>
+
+
+<section id="perbandingan" class="panel">
+<div class="card">
+<h2>Perbandingan stok catatan dan fisik layak</h2>
+<p class="hint">Masukkan jumlah barang fisik yang masih layak jual. Selisih dan indikasi kekurangan/kelebihan langsung dihitung saat Anda mengetik dan tersimpan otomatis. Barang rusak, kadaluarsa, dan retur dicatat terpisah pada tab Kondisi Stok.</p>
+<div class="grid">
+<div class="field"><label>Tanggal pemeriksaan</label><input type="date" id="checkDate"></div>
+<div class="field"><label>Petugas pemeriksa (opsional)</label><input id="checkOfficer" placeholder="Nama yang menghitung stok"></div>
+</div>
+<div class="actions"><button class="btn secondary" id="clearStockCheck">Kosongkan hasil pemeriksaan tanggal ini</button></div>
+<p class="hint">Selisih = fisik layak − stok menurut catatan. Nilai minus menunjukkan kekurangan yang perlu ditelusuri. Catatan per barang bersifat opsional.</p>
+</div>
+<div class="statgrid">
+<div class="stat"><b id="checkCount">0</b><span>Barang sudah dihitung</span></div>
+<div class="stat"><b id="checkShort">0</b><span>Jenis barang kurang</span></div>
+<div class="stat"><b id="checkOver">0</b><span>Jenis barang lebih</span></div>
+</div>
+<div id="comparisonArea"></div>
+</section>
+<section id="kondisi" class="panel">
+<div class="card">
+<h2>Kondisi stok gudang</h2>
+<p class="hint">Catat barang rusak/cacat, kadaluarsa, dan barang yang berada di area retur. Catatan kondisi ini terpisah dari perbandingan stok fisik layak dan tidak mengubah angka stok menurut catatan.</p>
+<div class="grid">
+<div class="field"><label>Tanggal pemeriksaan</label><input type="date" id="conditionDate"></div>
+<div class="field"><label>Petugas pemeriksa (opsional)</label><input id="conditionOfficer" placeholder="Nama petugas"></div>
+</div>
+<p class="hint">Perubahan disimpan otomatis saat jumlah atau catatan diisi.</p>
+</div>
+<div id="conditionArea"></div>
+</section>
+<section id="backup" class="panel">
+<div class="card"><h2>Cadangkan / pulihkan data</h2>
+<p>Unduh seluruh data gudang dalam satu file JSON. File ini berisi daftar barang, stok awal, sopir/helper, transaksi, dan catatan peminjam/pembayaran.</p>
+<div class="actions"><button class="btn" id="exportJson">⬇ Simpan data JSON</button><label class="btn secondary" for="importJson" style="cursor:pointer">⬆ Muat data JSON</label><input id="importJson" type="file" accept=".json,application/json" style="display:none"></div>
+<p class="hint">Saat memuat JSON, data yang sedang ada di browser akan diganti dengan data dari file. Simpan cadangan terbaru sebelum memuat file.</p>
+</div>
+</section>
+</main>
+<footer><span>Data tersimpan otomatis di browser/perangkat ini. Ekspor CSV atau cetak PDF secara berkala sebagai cadangan.</span></footer>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const KEY='bukuStokGudang_v2';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const __memoryStore={};
+const safeStorage={
+ getItem(key){try{return window.localStorage.getItem(key)}catch(e){return Object.prototype.hasOwnProperty.call(__memoryStore,key)?__memoryStore[key]:null}},
+ setItem(key,value){try{window.localStorage.setItem(key,value)}catch(e){__memoryStore[key]=String(value)}},
+ removeItem(key){try{window.localStorage.removeItem(key)}catch(e){delete __memoryStore[key]}}
+};
+
+const BUILTIN_BACKUP_DATA={"items":[{"id":"3cc317d0-a068-4bc7-96e3-5b37f183656a","name":"Bintang Bremer","code":"BB","pack":12,"startDus":13512,"startPcs":2,"unitType":"Dus","startQty":13512,"startPcsQty":2,"tag":"Bir"},{"id":"5ab49d4e-e776-40a9-8b62-92d519ec0f1b","name":"Bintang Pint","code":"BP","pack":24,"startDus":26437,"startPcs":12,"unitType":"Dus","startQty":26437,"startPcsQty":12,"tag":"Bir"},{"id":"01ac1bca-973f-437d-9b18-b5a888c7dc07","name":"Bintang Pint Claster Pack","code":"BPCP","pack":24,"startDus":1074,"startPcs":0,"unitType":"Dus","startQty":1074,"startPcsQty":0,"tag":"Bir"},{"id":"e90b84c8-846c-4602-9a58-8e7e963b1df1","name":"Bintang Can 320","code":"BC 320","pack":24,"startDus":2830,"startPcs":18,"unitType":"Dus","startQty":3029,"startPcsQty":18,"tag":"Bir"},{"id":"230f4ffb-eaf1-473c-8fe9-8ef37705f36d","name":"Bintang Can 320 Claster Pak","code":"BC 320 CP","pack":24,"startDus":43,"startPcs":0,"unitType":"Dus","startQty":43,"startPcsQty":0,"tag":"Bir"},{"id":"e6fe10e4-46bc-4400-8275-4d703ab9241f","name":"Bintang Can 490","code":"BC 490","pack":24,"startDus":1532,"startPcs":23,"unitType":"Dus","startQty":1532,"startPcsQty":23,"tag":"Bir"},{"id":"2679b146-af27-4c9e-bf3e-733227fd2edc","name":"Bintang Can 490 Claster Pack","code":"BC 490 CP","pack":24,"startDus":1038,"startPcs":0,"unitType":"Dus","startQty":1038,"startPcsQty":0,"tag":"Bir"},{"id":"08e68568-57cb-4a93-a862-59d2df731501","name":"Bintang DeBarell","code":"BDB","pack":1,"startDus":0,"startPcs":283,"unitType":"Barel","startQty":283,"startPcsQty":0,"tag":"Bir"},{"id":"76de029f-ef00-48c8-a9fc-f0f7a51fab80","name":"Heineken Quad GID","code":"HQ GID","pack":12,"startDus":3,"startPcs":0,"unitType":"Dus","startQty":3,"startPcsQty":0,"tag":"Bir"},{"id":"b580e18e-7af3-4081-868b-ce3107c738c1","name":"Heineken Pint GID","code":"HP GID","pack":24,"startDus":82,"startPcs":0,"unitType":"Dus","startQty":82,"startPcsQty":0,"tag":"Bir"},{"id":"8cb0177b-3cec-4ffe-8f91-db2b21a5641c","name":"Heineken Can 320","code":"HC 320","pack":24,"startDus":39,"startPcs":9,"unitType":"Dus","startQty":39,"startPcsQty":9,"tag":"Bir"},{"id":"9a6bfdab-7e3f-4ef5-b154-7f820d7bf55b","name":"Heineken Can 320 Claster Pack","code":"HC 320 CP","pack":24,"startDus":60,"startPcs":0,"unitType":"Dus","startQty":60,"startPcsQty":0,"tag":"Bir"},{"id":"1eb4e939-14a0-47c4-8613-73464f1265a6","name":"Heineken 500","code":"HC 500","pack":24,"startDus":56,"startPcs":1,"unitType":"Dus","startQty":56,"startPcsQty":1,"tag":"Bir"},{"id":"2d552224-98a0-4125-ac4a-2d8a459eb34f","name":"Heineken DeBarell 20","code":"HD 20","tag":"Bir","unitType":"Barel","startQty":142,"startPcsQty":0},{"id":"ba8cd624-faba-4b3a-8b62-700616f5e8b7","name":"Pristine 400","code":"P 400","tag":"Air","unitType":"Dus","startQty":1391,"startPcsQty":0},{"id":"a0a7d432-0e1a-459f-aa6a-c1bf82ec46da","name":"Pristine 600","code":"P 600","tag":"Air","unitType":"Dus","startQty":224,"startPcsQty":1},{"id":"2fc28734-47ff-44bf-afdb-02e16d51c690","name":"Pristine 1500","code":"P 1500","tag":"Air","unitType":"Dus","startQty":2055,"startPcsQty":5},{"id":"b46815c9-4a47-4b57-847f-605ad76b792f","name":"Groovy Zoda OWB","code":"Z. OWB","tag":"Air","unitType":"Dus","startQty":656,"startPcsQty":9},{"id":"f873164f-02a9-4e72-ae4f-aad222170071","name":"Groovy Zoda Can","code":"Z. Can","tag":"Air","unitType":"Dus","startQty":78,"startPcsQty":20},{"id":"43a6dd1a-1dab-4944-83b5-cb6670d3c131","name":"Pristine Tansan 480","code":"P Tansan","tag":"Air","unitType":"Dus","startQty":1,"startPcsQty":8},{"id":"88adddea-306a-4f49-89cd-8f05b4d51051","name":"Groovy Lemon Dew 250","code":"G L","tag":"Air","unitType":"Dus","startQty":0,"startPcsQty":6},{"id":"36d2692a-72bb-4bb7-991e-eb8255eae5b2","name":"Tropical 1 L","code":"Tro 1L","tag":"Minyak","unitType":"Pack","startQty":0,"startPcsQty":0},{"id":"66623ebc-b412-4349-a75c-c6d413d410d3","name":"Tropical 1.5L","code":"Tro 1.5L","tag":"Minyak","unitType":"Pack","startQty":848,"startPcsQty":0},{"id":"c95293a8-c334-4d32-b58f-fab629532eb2","name":"Tropical 2L","code":"Tro 2L","tag":"Minyak","unitType":"Pack","startQty":179,"startPcsQty":0},{"id":"d6d4b925-79ba-4c14-9442-27524fb9d21d","name":"Fitri 24 x 200","code":"Fit 24","tag":"Minyak","unitType":"Pack","startQty":44,"startPcsQty":0},{"id":"ee9f8580-d700-49d4-9fd8-c38cd1e3c5ce","name":"Fitri Reguler","code":"Fit Reg","tag":"Minyak","unitType":"Pack","startQty":50,"startPcsQty":0},{"id":"849b5c87-4ad8-4e3e-863d-2ff94b9e1dc2","name":"Fitri botol kecil","code":"Fit kecil","tag":"Minyak","unitType":"Pack","startQty":43,"startPcsQty":0},{"id":"ec079658-8b92-4b3c-b42f-0b48be55b589","name":"Bintang Zero Can","code":"BZC","tag":"Bir","unitType":"Dus","startQty":5685,"startPcsQty":10},{"id":"8e2935c0-6ec7-4bbf-be64-47fb555dfa50","name":"Greensand Reguler","code":"GCR","tag":"Bir","unitType":"Dus","startQty":167,"startPcsQty":0},{"id":"8c61f12c-c421-446e-b28a-3633c3da03e1","name":"Greensand Slim","code":"GC Slim","tag":"Bir","unitType":"Dus","startQty":427,"startPcsQty":0},{"id":"e8fa3c83-c65b-4ac1-8234-5bb0dc24bfb9","name":"Greensand Graape Lemon Can","code":"GSGLC","tag":"Bir","unitType":"Dus","startQty":500,"startPcsQty":8},{"id":"eee59b19-fd1d-4d30-97d1-966bf771787f","name":"Bintang Cristal Pint","code":"BCP","tag":"Bir","unitType":"Dus","startQty":3438,"startPcsQty":4},{"id":"de66c6fa-7b52-438a-b54c-96fe6804e936","name":"Bintang Cristal Can 320","code":"BCC 320","tag":"Bir","unitType":"Dus","startQty":121,"startPcsQty":11},{"id":"71c1f397-7f36-4e7f-a9d8-0e23881bbc87","name":"Bintang Cristal 320 Claster Pack","code":"BCC 320 CP","tag":"Bir","unitType":"Dus","startQty":54,"startPcsQty":0},{"id":"a47440d2-3b7d-43d0-ba06-7664673d53e4","name":"Bintang Cristal 400","code":"BCC 400","tag":"Bir","unitType":"Dus","startQty":122,"startPcsQty":18},{"id":"6dffc761-0772-4b32-b714-7e6a6c162936","name":"Bintang Cristal Can 500","code":"BCC 500","tag":"Bir","unitType":"Dus","startQty":0,"startPcsQty":15},{"id":"ad714762-9b45-4f1c-97cd-7d97bf4b4041","name":"Bintang Redleer Pint","code":"BRP","tag":"Bir","unitType":"Dus","startQty":3910,"startPcsQty":17},{"id":"ec19e7f1-e4de-43b8-a082-5094b25bdfb8","name":"Bintang Redleer Can 320","code":"BRC","tag":"Bir","unitType":"Dus","startQty":87,"startPcsQty":0},{"id":"dd7d6fde-2b39-4429-b85c-cc7bd58f3692","name":"Bintang Redleer Can 320 Claster Pack","code":"BRC 320 CP","tag":"Bir","unitType":"Dus","startQty":62,"startPcsQty":0},{"id":"35dd6bdc-3aac-4022-9a59-25f269dbda7d","name":"Bintang Arak Jeruk Madu Bremer","code":"BAJMB","tag":"Bir","unitType":"Dus","startQty":111,"startPcsQty":0},{"id":"5e4d088f-b2f0-41d7-8bb1-76f8688665b2","name":"Bintang Arak Jeruk Madu Pint","code":"BAJMP","tag":"Bir","unitType":"Dus","startQty":94,"startPcsQty":0},{"id":"7df265c9-062a-4890-9dbd-1125c68860e7","name":"Bintang Anggur Merah Bremer","code":"BAMB","tag":"Bir","unitType":"Dus","startQty":143,"startPcsQty":1},{"id":"8359b0ec-f59b-4963-9934-622cadb8cd40","name":"Bintang Anggur Merah Pint","code":"BAMP","tag":"Bir","unitType":"Dus","startQty":387,"startPcsQty":8},{"id":"8d206f38-5943-4b28-8dd4-1e3e7804e71d","name":"CO2","code":"Co2","tag":"Bir","unitType":"Barel","startQty":0,"startPcsQty":0},{"id":"7c396ab5-40e9-43e2-9bd0-981cc940f799","name":"Forvita Tube 48x200","code":"Fvt 48","tag":"Minyak","unitType":"Dus","startQty":92,"startPcsQty":0},{"id":"29975eb9-0924-4a25-b58c-365f40e8f3aa","name":"Forvita 60x200","code":"Fvt 60","tag":"Minyak","unitType":"Dus","startQty":80,"startPcsQty":0}],"people":[{"id":"fd3980da-a01a-4a88-b716-e803a4fb3aa2","name":"Ardana","role":"Sopir","helper":"Adi","itemId":"","qty":0,"unit":"Dus"},{"id":"697b974c-38ea-4b55-ae42-7a358f20d4b4","name":"Wirya","role":"Sopir","helper":"Robi","itemId":"","qty":0,"unit":"Dus"},{"id":"737b5de0-7f22-429a-8c06-1fc4cc168ec7","name":"Heri","role":"Sopir","helper":"Ketut Sinta","itemId":"","qty":0,"unit":"Dus"},{"id":"c29d688a-cb3d-4ab0-9829-fc8c85cc3b0c","name":"Gusti Sweca","role":"Sopir","helper":"Sarif","itemId":"","qty":0,"unit":"Dus"},{"id":"20587277-588b-4d4a-aad1-bc74df86565d","name":"Nyoman","role":"Sopir","helper":"Gunarta","itemId":"","qty":0,"unit":"Dus"},{"id":"3a14fec6-c9f9-4075-aa9f-f210ea1111f4","name":"Ida Wayan","role":"Sopir","helper":"Maidah","itemId":"","qty":0,"unit":"Dus"},{"id":"930a1c0b-c2ac-4ca0-9fb3-45841ad569f7","name":"Rudi","role":"Sopir","helper":"Suli","itemId":"","qty":0,"unit":"Dus"},{"id":"1990091d-62bb-4890-8ca6-532e0154aaaf","name":"Andreas","role":"Sales","helper":"","itemId":"","qty":0,"unit":"Dus"},{"id":"892d8d27-f8c0-4c2a-94cf-5ad0632d84bb","name":"Sapiudin","role":"Sopir","helper":"Sawal","itemId":"","qty":0,"unit":"Dus"},{"id":"8897fb50-8a5a-4463-9245-44e8d437794c","name":"Muliadi","role":"Sopir","helper":"Amaq","itemId":"","qty":0,"unit":"Dus"},{"id":"9fe52401-9920-4353-8b2a-3d4f3dcf41b1","name":"Irza","role":"Sales","helper":"","itemId":"","qty":0,"unit":"Dus"},{"id":"8187781c-5eda-4936-83ce-2146d63533b5","name":"Romina Adi","role":"Sales","helper":"","itemId":"","qty":0,"unit":"Dus"},{"id":"28ffc280-3a25-4a5b-8f8a-adc2a4f5eb18","name":"Ade","role":"Sales","helper":"","itemId":"","qty":0,"unit":"Dus"}],"tx":[],"loans":[],"titipan":[],"stockChecks":[],"settings":{"location":"Gudang Bintang"}};
+let db=JSON.parse(safeStorage.getItem(KEY)||'null')||{items:[],people:[],tx:[],loans:[],settings:{location:'Gudang Bintang'}};
+db.loans=Array.isArray(db.loans)?db.loans:[];
+db.titipan=Array.isArray(db.titipan)?db.titipan:[];
+db.stockChecks=Array.isArray(db.stockChecks)?db.stockChecks:[];
+// Gabungkan backup bawaan dengan data browser: data yang sudah diedit di browser tetap menang,
+// tetapi properti/record yang belum ada akan dipulihkan dari backup asli.
+function mergeBuiltinRows(current, backupRows){
+ const rows=Array.isArray(current)?current:[];
+ const index=new Map(rows.map((row,i)=>[row.id||'',i]).filter(([id])=>id));
+ (Array.isArray(backupRows)?backupRows:[]).forEach(row=>{
+   const id=row.id||'';
+   if(id&&index.has(id)){const i=index.get(id);rows[i]={...row,...rows[i]};}
+   else{rows.push(row);if(id)index.set(id,rows.length-1);}
+ });
+ return rows;
+}
+db.items=mergeBuiltinRows(db.items,BUILTIN_BACKUP_DATA.items);
+db.people=mergeBuiltinRows(db.people,BUILTIN_BACKUP_DATA.people);
+db.tx=mergeBuiltinRows(db.tx,BUILTIN_BACKUP_DATA.tx);
+db.loans=mergeBuiltinRows(db.loans,BUILTIN_BACKUP_DATA.loans);
+db.titipan=mergeBuiltinRows(db.titipan,BUILTIN_BACKUP_DATA.titipan);
+db.stockChecks=mergeBuiltinRows(db.stockChecks,BUILTIN_BACKUP_DATA.stockChecks);
+// Fallback eksplisit jika data browser kosong: pulihkan seluruh data awal dari backup bawaan.
+if(!db.items.length)db.items=BUILTIN_BACKUP_DATA.items.map(x=>({...x}));
+if(!db.people.length)db.people=BUILTIN_BACKUP_DATA.people.map(x=>({...x}));
+if(!db.settings||!db.settings.location)db.settings=BUILTIN_BACKUP_DATA.settings||{location:'Gudang Bintang'};
+safeStorage.setItem(KEY,JSON.stringify(db));
+db.loans=db.loans||[];
+db.titipan=db.titipan||[];
+db.stockChecks=db.stockChecks||[];
+// Migrasi data lama: stok awal lama dipertahankan sebagai jumlah langsung, tanpa konversi isi dus.
+db.items.forEach(i=>{if(!i.unitType)i.unitType='Dus';if(i.startQty===undefined)i.startQty=Number(i.startDus||0)>0?Number(i.startDus||0):Number(i.startPcs||0);if(i.startPcsQty===undefined)i.startPcsQty=0;if(!i.tag)i.tag='Bir';});
+db.tx.forEach(t=>{if(t.helperName===undefined)t.helperName='';});
+let editingItem=null, editingPerson=null, editingTx=null, editingTitipan=null, editingLoan=null;
+const $=id=>document.getElementById(id);
+// Format angka Indonesia: 1000 ditampilkan sebagai 1.000.
+function makeId(){
+ if(globalThis.crypto && typeof globalThis.crypto.randomUUID==='function')return globalThis.crypto.randomUUID();
+ return 'id_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,12)+'_'+Math.random().toString(36).slice(2,8);
+}
+function parseNum(value){if(typeof value==='number')return value;let s=String(value??'').trim().replace(/\s/g,'');if(!s)return 0;if(s.includes(',')){let parts=s.split(',');s=parts[0].replace(/\./g,'')+'.'+parts.slice(1).join('').replace(/\D/g,'');}else{s=s.replace(/\./g,'');}let n=Number(s);return Number.isFinite(n)?n:0;}
+function formatNum(value){let n=Number(value);return Number.isFinite(n)?n.toLocaleString('id-ID',{maximumFractionDigits:3}):'';}
+function formatNumericInput(el){let raw=el.value;if(!raw)return;if(raw.endsWith(',')){el.value=formatNum(parseNum(raw))+',';return;}el.value=formatNum(parseNum(raw));}
+document.addEventListener('input',e=>{if(e.target.matches('input.numfmt'))formatNumericInput(e.target)});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{safeStorage.setItem(KEY,JSON.stringify(db));renderAll()};
+const selectedDate=()=>$('tanggal').value||today();
+function itemBy(id){return db.items.find(x=>x.id===id)}
+function personBy(id){return db.people.find(x=>x.id===id)}
+function qtyBase(item,qty,unit){return Number(qty||0)}
+function unitName(item){return item?.unitType||'Dus'}
+function setTrxUnitForItem(itemId){let item=itemBy(itemId);if(!item)return;let sel=$('trxUnit');sel.innerHTML=item.unitType==='Dus'?'<option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option>':`<option value="${esc(item.unitType)}">${esc(item.unitType)}</option>`;sel.value=item.unitType;}
+function setLoanUnitForItem(itemId){let item=itemBy(itemId);if(!item)return;let sel=$('loanUnit');sel.innerHTML=item.unitType==='Dus'?'<option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option>':`<option value="${esc(item.unitType)}">${esc(item.unitType)}</option>`;sel.value=item.unitType;}
+function fmt(n){return (Math.round((Number(n)||0)*100)/100).toLocaleString('id-ID')}
+function totals(item,date){
+ let start=Number(item.startQty??0),startPcs=Number(item.startPcsQty||0),ins=0,outs=0,insPcs=0,outsPcs=0,txs=db.tx.filter(t=>t.itemId===item.id&&(!date||t.date<=date));
+ txs.forEach(t=>{let q=Number(t.qty||0),pcs=(item.unitType==='Dus'&&(t.unit==='Bijian/Picisan'||t.unit==='pcs'));let incoming=['masuk','kembali','adjustIn'].includes(t.type)||(t.type==='lainnya'&&t.direction==='in');let outgoing=['keluar','kantor','kirimTitipan','adjustOut','pinjam'].includes(t.type)||(t.type==='lainnya'&&t.direction!=='in');if(incoming){if(pcs)insPcs+=q;else ins+=q;}else if(outgoing){if(pcs)outsPcs+=q;else outs+=q;}});
+ return {start,startPcs,ins,outs,insPcs,outsPcs,balance:start+ins-outs,balancePcs:startPcs+insPcs-outsPcs};
+}
+function todayTx(){return db.tx.filter(t=>t.date===selectedDate())}
+function typeName(t){return ({masuk:'Barang masuk',kembali:'Kembali isi',keluar:'Dibawa sopir / sales',kantor:'Penjualan kantor',titipan:'Titipan masuk',kirimTitipan:'Titipan dikirim',adjustIn:'Penyesuaian +',adjustOut:'Penyesuaian −',lainnya:'Transaksi lainnya',pinjam:'Peminjaman'})[t]||t}
+function renderSelects(){
+ const opts=db.items.map(i=>`<option value="${i.id}">${esc(i.code?i.code+' — ':'')}${esc(i.name)}</option>`).join('');
+ $('trxItem').innerHTML=opts||'<option value="">Tambah barang dulu</option>';
+ $('loanItem').innerHTML=opts||'<option value="">Tambah barang dulu</option>';
+ $('titipanItem').innerHTML=opts||'<option value="">Tambah barang dulu</option>';
+ setTrxUnitForItem($('trxItem').value);setLoanUnitForItem($('loanItem').value);
+ $('personItem').innerHTML='<option value="">Tidak ditentukan</option>'+opts;
+ const p='<option value="">— pilih —</option>'+db.people.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(x.role)})</option>`).join('');
+ $('trxDriver').innerHTML=p;
+}
+function renderStockExtraTables(){
+ const activeTitipan=db.titipan.map(t=>({...t,item:itemBy(t.itemId),sent:titipanTerpakai(t),remaining:sisaTitipan(t)})).filter(t=>t.remaining>0);
+ const titipanRows=activeTitipan.map(t=>`<tr><td>${esc(t.person||'—')}</td><td>${esc(t.item?.code||'')}</td><td>${esc(t.item?.name||'Barang dihapus')}</td><td class="num">${fmt(t.qty)} ${esc(t.unit||unitName(t.item))}</td><td class="num">${fmt(t.sent)} ${esc(t.unit||unitName(t.item))}</td><td class="num"><b>${fmt(t.remaining)} ${esc(t.unit||unitName(t.item))}</b></td></tr>`).join('');
+ const titipanTotal=activeTitipan.length;
+ const loans=db.loans.map(l=>({...l,item:itemBy(l.itemId),due:Math.max(0,Number(l.amount||0)-Number(l.paid||0))}));
+ const loanRows=loans.map(l=>`<tr><td>${esc(l.person||'—')}</td><td>${esc(l.item?.code||'')}</td><td>${esc(l.item?.name||'Barang dihapus')}</td><td class="num">${fmt(l.qty)} ${esc(l.unit||unitName(l.item))}</td><td class="num">Rp ${fmt(l.amount||0)}</td><td class="num">Rp ${fmt(l.paid||0)}</td><td class="num"><b class="${l.due>0?'neg':'balance'}">Rp ${fmt(l.due)}</b></td><td>${l.due>0?'Belum lunas':'Lunas'}</td></tr>`).join('');
+ const dueTotal=loans.reduce((s,l)=>s+l.due,0);
+ return `<div class="card stock-extra-card"><h2>📦 Barang Titipan (Masih di Gudang)</h2><p class="hint">Menampilkan titipan pelanggan yang belum seluruhnya dikirim. Jumlah tersisa dihitung setelah dikurangi titipan yang sudah dibawa sopir/sales.</p><div class="tablewrap"><table><thead><tr><th>Pemilik titipan</th><th>Kode</th><th>Nama barang</th><th class="num">Titipan awal</th><th class="num">Sudah dikirim</th><th class="num">Sisa di gudang</th></tr></thead><tbody>${titipanRows||'<tr><td colspan="6" class="empty">Tidak ada barang titipan yang masih tersimpan di gudang.</td></tr>'}</tbody><tfoot><tr><th colspan="5">Jumlah catatan titipan aktif</th><th class="num">${fmt(titipanTotal)} catatan</th></tr></tfoot></table></div></div>
+ <div class="card stock-extra-card"><h2>🧾 Peminjam / Barang Belum Bayar</h2><p class="hint">Daftar barang yang sudah dipinjam/dibawa beserta nilai tagihan dan sisa pembayaran.</p><div class="tablewrap"><table><thead><tr><th>Nama peminjam</th><th>Kode</th><th>Nama barang</th><th class="num">Jumlah barang</th><th class="num">Tagihan</th><th class="num">Dibayar</th><th class="num">Sisa bayar</th><th>Status</th></tr></thead><tbody>${loanRows||'<tr><td colspan="8" class="empty">Belum ada catatan peminjam atau barang belum bayar.</td></tr>'}</tbody><tfoot><tr><th colspan="6">Total sisa tagihan</th><th class="num neg">Rp ${fmt(dueTotal)}</th><th></th></tr></tfoot></table></div></div>`;
+}
+function renderOutgoingSummary(d){
+ const outgoing=db.tx.filter(x=>x.date===d&&(['keluar','kantor','kirimTitipan','pinjam','adjustOut'].includes(x.type)||(x.type==='lainnya'&&x.direction!=='in')));
+ const grouped={};outgoing.forEach(x=>{if(!x.itemId)return;let g=grouped[x.itemId]||(grouped[x.itemId]={qty:0,pcs:0,unit:unitName(itemBy(x.itemId)),name:itemBy(x.itemId)?.name||'Barang dihapus',code:itemBy(x.itemId)?.code||''});if(x.unit==='Bijian/Picisan'||x.unit==='pcs')g.pcs+=Number(x.qty||0);else g.qty+=Number(x.qty||0)});
+ const rows=Object.entries(grouped).map(([id,g])=>{let it=itemBy(id),t=it?totals(it,d):{balance:0,balancePcs:0};return `<tr><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td class="num">${fmt(g.qty)} ${esc(g.unit)}${g.pcs?`<br><span class="smallmuted">${fmt(g.pcs)} pcs</span>`:''}</td><td class="num balance"><b>${fmt(t.balance)} ${esc(unitName(it))}${unitName(it)==='Dus'?`<br><span class="smallmuted">${fmt(t.balancePcs)} pcs</span>`:''}</b></td></tr>`}).join('');
+ $('outgoingSummary').innerHTML=`<div class="card"><h2>📤 Barang Keluar — ${esc(d)}</h2><p class="hint">Ringkasan gabungan seluruh jenis barang yang keluar pada tanggal terpilih, beserta sisa stok setelah transaksi.</p><div class="tablewrap"><table><thead><tr><th>Kode</th><th>Nama barang</th><th class="num">Jumlah keluar</th><th class="num">Sisa barang</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="empty">Belum ada barang keluar pada tanggal ini.</td></tr>'}</tbody></table></div></div>`;
+}
+function renderStock(){
+ const d=selectedDate();renderOutgoingSummary(d);const tags=['Bir','Air','Minyak'];
+ $('stokTable').innerHTML=db.items.length?tags.map(tag=>{const items=db.items.filter(i=>(i.tag||'Bir')===tag);if(!items.length)return '';const rows=items.map(i=>{let t=totals(i,d),u=unitName(i),isDus=u==='Dus',changed=db.tx.some(x=>x.itemId===i.id&&x.date===d);return `<tr class="${changed?'changed-stock':''}"><td>${esc(i.code||'')}</td><td>${esc(i.name)}</td><td class="num">${fmt(t.start)} ${esc(u)}${isDus?`<br><span class="smallmuted">${fmt(t.startPcs)} pcs</span>`:''}</td><td class="num">${fmt(t.ins)} ${esc(u)}${isDus?`<br><span class="smallmuted">${fmt(t.insPcs)} pcs</span>`:''}</td><td class="num">${fmt(t.outs)} ${esc(u)}${isDus?`<br><span class="smallmuted">${fmt(t.outsPcs)} pcs</span>`:''}</td><td class="num balance ${t.balance<0||t.balancePcs<0?'neg':''}">${fmt(t.balance)} ${esc(u)}${isDus?`<br><span class="smallmuted">${fmt(t.balancePcs)} pcs</span>`:''}</td></tr>`}).join('');return `<div class="tag-section tag-${tag.toLowerCase()}"><h3><span class="pill">${tag==='Bir'?'🍺':tag==='Air'?'💧':'🛢️'} ${tag}</span></h3><div class="tablewrap"><table><thead><tr><th>Kode</th><th>Nama barang</th><th class="num">Stok awal</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Sisa stok</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}).join(''):'<div class="empty">Belum ada barang. Tambahkan barang di menu Daftar Barang.</div>';
+ $('stokTable').innerHTML += renderStockExtraTables();
+ let t=todayTx(),out=t.filter(x=>['keluar','kantor','kirimTitipan','pinjam'].includes(x.type)||(x.type==='lainnya'&&x.direction!=='in')).reduce((sum,x)=>sum+Number(x.qty||0),0);
+ $('statJenis').textContent=db.items.length;$('statStok').textContent=fmt(db.items.reduce((sum,i)=>{let v=totals(i,d);return sum+v.balance+v.balancePcs},0));$('statKeluar').textContent=fmt(out);
+ $('aktivitasRingkas').innerHTML=t.length?`<div class="tablewrap"><table><thead><tr><th>Jenis</th><th>Barang</th><th>Jumlah</th><th>Nama / petugas</th><th>Catatan</th></tr></thead><tbody>${t.map(x=>`<tr><td>${typeName(x.type)}</td><td>${esc(itemBy(x.itemId)?.name||'-')}</td><td>${fmt(x.qty)} ${esc(x.unit||unitName(itemBy(x.itemId)))}</td><td>${esc(x.type==='kantor'?'Star Mart':(x.type==='lainnya'?(x.owner||'—'):(personBy(x.driverId)?.name||x.owner||'—')))}${x.helperName?' · Helper: '+esc(x.helperName):''}</td><td>${esc(x.note||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada aktivitas pada tanggal ini.</div>';
+}
+function renderTransactions(){
+ let t=todayTx();$('trxList').innerHTML=t.length?t.map(x=>`<div class="entry"><div class="entryhead"><b>${esc(typeName(x.type))} · ${esc(itemBy(x.itemId)?.name||'Barang dihapus')}</b><div class="actions" style="margin:0"><button class="btn secondary small" onclick="editTx('${x.id}')">Edit</button><button class="btn danger small" onclick="delTx('${x.id}')">Hapus</button></div></div><div>${fmt(x.qty)} ${esc(x.unit||unitName(itemBy(x.itemId)))} ${x.type==='kantor'?'<span class="pill">Star Mart</span>':`<span class="pill">${esc(x.type==='kantor'?'Star Mart':(x.type==='lainnya'?(x.owner||'—'):(personBy(x.driverId)?.name||x.owner||'Gudang')))}</span>`}</div><div class="smallmuted">${x.helperName?'Helper: '+esc(x.helperName)+' · ':''}${x.type==='lainnya'?(x.direction==='in'?'Barang masuk':'Barang keluar')+' · ':''}${esc(x.note||'')}</div></div>`).join(''):'<div class="empty">Belum ada transaksi untuk tanggal ini.</div>';
+}
+function renderItems(){
+ $('itemsList').innerHTML=db.items.length?db.items.map(i=>`<div class="entry"><div class="entryhead"><b>${esc(i.code||'—')} · ${esc(i.name)}</b><div class="actions" style="margin:0"><button class="btn secondary small" onclick="editItem('${i.id}')">Edit</button><button class="btn danger small" onclick="delItem('${i.id}')">Hapus</button></div></div><div class="grid"><div class="field"><label>Tag barang</label><select id="tag_${i.id}"><option ${i.tag==='Bir'?'selected':''}>Bir</option><option ${i.tag==='Air'?'selected':''}>Air</option><option ${i.tag==='Minyak'?'selected':''}>Minyak</option></select></div><div class="field"><label>Jenis satuan</label><select id="unit_${i.id}"><option ${unitName(i)==='Dus'?'selected':''}>Dus</option><option ${unitName(i)==='Barel'?'selected':''}>Barel</option><option ${unitName(i)==='Pack'?'selected':''}>Pack</option></select></div><div class="field"><label>Stok awal (${esc(unitName(i))})</label><input type="text" inputmode="decimal" class="numfmt" id="sq_${i.id}" value="${fmt(i.startQty??0)}"></div>${unitName(i)==='Dus'?`<div class="field"><label>Stok awal bijian / picisan</label><input type="text" inputmode="decimal" class="numfmt" id="spq_${i.id}" value="${fmt(i.startPcsQty||0)}"></div>`:''}<div class="field"><label>Kode rekap</label><input id="code_${i.id}" value="${esc(i.code||'')}"></div></div><div class="actions"><button class="btn secondary small" onclick="updateItem('${i.id}')">Simpan perubahan</button><span class="smallmuted">Stok dicatat langsung dalam satuan barang.</span></div></div>`).join(''):'<div class="empty">Belum ada barang.</div>';
+}
+function renderPeople(){
+ $('peopleList').innerHTML=db.people.length?db.people.map(p=>`<div class="entry"><div class="entryhead"><b>${esc(p.name)} <span class="pill">${esc(p.role)}</span></b><div class="actions" style="margin:0"><button class="btn secondary small" onclick="editPerson('${p.id}')">Edit</button><button class="btn danger small" onclick="delPerson('${p.id}')">Hapus</button></div></div><div class="smallmuted">Helper default: ${esc(p.helper||'—')} · Barang default: ${esc(itemBy(p.itemId)?.name||'—')} · ${p.qty?fmt(p.qty)+' '+p.unit:'jumlah belum ditentukan'}</div></div>`).join(''):'<div class="empty">Belum ada sopir, sales, atau helper.</div>';
+}
+function renderReport(){
+ const d=$('reportDate').value||selectedDate(),loc=$('reportLocation').value||$('lokasi').value;
+ const tx=db.tx.filter(t=>t.date===d);
+ const groups=[['BARANG MASUK',['masuk','kembali','adjustIn']],['STAR MART',['kantor']],['SOPIR / SALES',['keluar']],['TRANSAKSI LAINNYA',['lainnya']],['TITIPAN DIKIRIM',['kirimTitipan']],['PEMINJAM / BARANG BELUM BAYAR',['pinjam']],['PENYESUAIAN KURANG',['adjustOut']]];
+ const tags=['Bir','Air','Minyak'];
+ const tables=tags.map(tag=>{
+   const items=db.items.filter(i=>(i.tag||'Bir')===tag);
+   if(!items.length)return '';
+   const rowsStart=items.map(i=>{let t=totals(i,d);return `<td class="num">${fmt(t.start)} ${esc(unitName(i))}${unitName(i)==='Dus'?`<br>${fmt(t.startPcs)} pcs`:''}</td>`}).join('');
+   let body=groups.map(([label,types])=>{
+     const selected=tx.filter(t=>types.includes(t.type)&&items.some(i=>i.id===t.itemId));
+     let section=`<tr class="report-section"><td colspan="${items.length+1}">${label}</td></tr>`;
+     if(!selected.length)return section;
+     return section+selected.map(t=>{
+       const name=t.type==='kantor'?'Star Mart':(t.type==='lainnya'?(t.owner||'Nama tidak diisi'):(personBy(t.driverId)?.name||t.owner||typeName(t.type)));
+       const helper=t.helperName||(t.helperId?personBy(t.helperId)?.name:'');
+       const sub=[helper?'Helper: '+helper:'',t.type==='lainnya'?(t.direction==='in'?'Barang masuk':'Barang keluar'):'',t.note||''].filter(Boolean).join(' · ');
+       return `<tr><td><span class="report-person">${esc(name)}</span>${sub?`<br><span class="smallmuted">${esc(sub)}</span>`:''}</td>${items.map(i=>`<td class="num">${i.id===t.itemId?fmt(t.qty)+' '+esc(t.unit||unitName(i)):''}</td>`).join('')}</tr>`;
+     }).join('');
+   }).join('');
+   const end=items.map(i=>{let t=totals(i,d);return `<td class="num"><b>${fmt(t.balance)} ${esc(unitName(i))}${unitName(i)==='Dus'?`<br>${fmt(t.balancePcs)} pcs`:''}</b></td>`}).join('');
+   return `<div class="card tag-section tag-${tag.toLowerCase()}"><h2>${tag==='Bir'?'🍺':tag==='Air'?'💧':'🛢️'} Rekap ${tag}</h2><div class="tablewrap"><table><thead><tr><th>KETERANGAN</th>${items.map(i=>`<th>${esc(i.code||i.name)}</th>`).join('')}</tr></thead><tbody><tr><td><b>STOCK AWAL</b></td>${rowsStart}</tr>${body}<tr><td><b>SISA STOK AKHIR</b></td>${end}</tr></tbody></table></div></div>`;
+ }).join('');
+ $('reportArea').innerHTML=`<div class="card"><h2>PT BINTANG BALI INDAH LOMBOK</h2><p><b>LOKASI:</b> ${esc(loc)} &nbsp; <b>TANGGAL:</b> ${esc(d)}</p><p class="hint">Rekap Bir, Air, dan Minyak dipisahkan ke tabel masing-masing.</p></div>${tables||'<div class="card empty">Belum ada barang untuk direkap.</div>'}`;
+}
+function titipanTerpakai(t){
+ return db.tx.filter(x=>x.type==='kirimTitipan'&&x.titipanId===t.id).reduce((s,x)=>s+Number(x.qty||0),0);
+}
+function sisaTitipan(t){return Math.max(0,Number(t.qty||0)-titipanTerpakai(t));}
+function renderTitipan(){
+ const list=$('titipanList');if(!list)return;
+ list.innerHTML=db.titipan.length?db.titipan.map(t=>{
+   const it=itemBy(t.itemId),sisa=sisaTitipan(t);
+   return `<div class="entry"><div class="entryhead"><b>${esc(t.person)} <span class="pill">${sisa>0?'Masih di gudang':'Sudah dikirim'}</span></b><div class="actions" style="margin:0"><button class="btn secondary small" onclick="editTitipan('${t.id}')">Edit</button><button class="btn danger small" onclick="delTitipan('${t.id}')">Hapus</button></div></div><div>${esc(it?.name||'Barang dihapus')} · Titipan awal: ${fmt(t.qty)} ${esc(t.unit)} · Tersisa: <b>${fmt(sisa)} ${esc(t.unit)}</b></div><div class="smallmuted">${esc(t.date||'')}${t.note?' · '+esc(t.note):''}</div></div>`;
+ }).join(''):'<div class="empty">Belum ada titipan pelanggan yang dicatat.</div>';
+ const sel=$('carryTitipanSelect');if(sel){const old=sel.value;sel.innerHTML='<option value="">Pilih pemilik / catatan titipan</option>'+db.titipan.filter(t=>sisaTitipan(t)>0).map(t=>`<option value="${t.id}">${esc(t.person)} — ${esc(itemBy(t.itemId)?.name||'Barang')}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;updateCarryTitipanDetails();}
+}
+function updateCarryTitipanDetails(){let id=$('carryTitipanSelect')?.value,t=db.titipan.find(x=>x.id===id),it=t?itemBy(t.itemId):null;if($('carryTitipanProduct'))$('carryTitipanProduct').value=t?(it?.name||'Barang tidak ditemukan'):'';
+if($('carryTitipanAvailable'))$('carryTitipanAvailable').value=t?fmt(sisaTitipan(t))+' '+t.unit:'';
+}
+function renderLoans(){
+ const el=$('loanList');if(!el)return;
+ el.innerHTML=db.loans.length?db.loans.map(l=>{let due=Math.max(0,Number(l.amount||0)-Number(l.paid||0));let it=itemBy(l.itemId);return `<div class="entry"><div class="entryhead"><b>${esc(l.person)} <span class="pill">${due<=0?'Lunas':'Belum lunas'}</span></b><div class="actions" style="margin:0"><button class="btn secondary small" onclick="editLoan('${l.id}')">Edit</button><button class="btn danger small" onclick="delLoan('${l.id}')">Hapus</button></div></div><div>${esc(it?.name||'Barang dihapus')} · ${fmt(l.qty)} ${esc(l.unit||unitName(it))} · ${esc(l.date)}</div><div class="smallmuted">Tagihan: Rp ${fmt(l.amount)} · Dibayar: Rp ${fmt(l.paid)} · <b class="${due>0?'neg':'balance'}">Sisa: Rp ${fmt(due)}</b></div><div class="grid" style="margin-top:8px"><div class="field"><label>Tambah pembayaran (Rp)</label><input type="text" inputmode="decimal" class="numfmt" min="0" step="1" id="pay_${l.id}" placeholder="0"></div><div class="field"><label>Catatan</label><input id="lnote_${l.id}" value="${esc(l.note||'')}"></div></div><div class="actions"><button class="btn secondary small" onclick="addPayment('${l.id}')">Simpan pembayaran</button></div></div>`}).join(''):'<div class="empty">Belum ada catatan peminjam atau barang belum dibayar.</div>';
+ renderTitipan();
+}
+function addPayment(id){let l=db.loans.find(x=>x.id===id);if(!l)return;let v=parseNum($('pay_'+id).value)||0;if(v<=0)return alert('Masukkan jumlah pembayaran lebih dari 0.');let sisa=Math.max(0,Number(l.amount||0)-Number(l.paid||0));if(l.amount>0&&v>sisa)return alert('Pembayaran melebihi sisa tagihan Rp '+fmt(sisa)+'.');l.paid=Number(l.paid||0)+v;l.note=$('lnote_'+id).value.trim();save();}
+function focusEditForm(formCardId,focusId){
+ const card=$(formCardId),field=$(focusId);
+ if(!card)return;
+ // Scroll to the actual edit form at the top of its tab, not the list card
+ // where the Edit button was clicked.
+ card.scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(()=>{
+   card.scrollIntoView({behavior:'smooth',block:'start'});
+   if(field)field.focus({preventScroll:true});
+ },350);
+}
+function editTitipan(id){let t=db.titipan.find(x=>x.id===id);if(!t)return;editingTitipan=id;$('titipanDate').value=t.date||today();$('titipanPerson').value=t.person||'';$('titipanItem').value=t.itemId;let it=itemBy(t.itemId);$('titipanItem').dispatchEvent(new Event('change'));$('titipanUnit').value=t.unit||unitName(it);$('titipanQty').value=formatNum(t.qty);$('titipanNote').value=t.note||'';$('saveTitipan').textContent='Simpan perubahan titipan';$('cancelTitipanEdit').style.display='inline-block';focusEditForm('titipanFormCard','titipanPerson');}
+function cancelTitipanEdit(){editingTitipan=null;['titipanPerson','titipanQty','titipanNote'].forEach(id=>$(id).value='');$('titipanDate').value=today();$('saveTitipan').textContent='Simpan titipan';$('cancelTitipanEdit').style.display='none';}
+function editLoan(id){let l=db.loans.find(x=>x.id===id);if(!l)return;editingLoan=id;$('loanDate').value=l.date||today();$('loanPerson').value=l.person||'';$('loanItem').value=l.itemId;$('loanItem').dispatchEvent(new Event('change'));$('loanQty').value=formatNum(l.qty);$('loanUnit').value=l.unit||unitName(itemBy(l.itemId));$('loanAmount').value=formatNum(l.amount||0);$('loanPaid').value=formatNum(l.paid||0);$('loanNote').value=l.note||'';$('saveLoan').textContent='Simpan perubahan peminjaman';$('cancelLoanEdit').style.display='inline-block';document.querySelector('[data-tab="piutang"]').click();$('loanDate').focus()}
+function cancelLoanEdit(){editingLoan=null;['loanPerson','loanQty','loanAmount','loanNote'].forEach(id=>$(id).value='');$('loanPaid').value='0';$('loanDate').value=today();$('saveLoan').textContent='Simpan peminjaman';$('cancelLoanEdit').style.display='none';}
+function delTitipan(id){if(confirm('Hapus catatan titipan ini? Riwayat pengiriman terkait juga akan dihapus.')){db.titipan=db.titipan.filter(t=>t.id!==id);db.tx=db.tx.filter(t=>t.titipanId!==id);save();}}
+function delLoan(id){if(confirm('Hapus catatan peminjaman ini? Stok akan bertambah kembali karena transaksi pinjam dihapus.')){let l=db.loans.find(x=>x.id===id);if(l)db.tx=db.tx.filter(t=>t.id!==l.txId);db.loans=db.loans.filter(x=>x.id!==id);save()}}
+
+function hasGoodEntry(check){
+ if(!check)return false;
+ if(check.goodEntered===true)return true;
+ if(check.goodEntered===false)return false;
+ const g=check.good||{};
+ return Number(g.qty||0)!==0||Number(g.pcs||0)!==0;
+}
+function checkFor(itemId,date){
+ return db.stockChecks.find(x=>x.itemId===itemId&&x.date===date)||null;
+}
+function checkValue(check,field,part){return Number(check?.[field]?.[part]||0);}
+function ensureCheck(item,date){
+ let record=checkFor(item.id,date);
+ if(!record){record={id:makeId(),date,itemId:item.id,good:{qty:0,pcs:0},damaged:{qty:0,pcs:0},expired:{qty:0,pcs:0},returns:{qty:0,pcs:0},note:''};db.stockChecks.push(record);}
+ return record;
+}
+function checkQtyText(item,field,check){
+ const q=checkValue(check,field,'qty'),pcs=checkValue(check,field,'pcs');
+ const entered=field==='good'?hasGoodEntry(check):!!check;
+ const inputEntered=(part)=>field==='good'?(check?.goodInput?.[part]===true||(entered&&check?.goodInput===undefined)):!!(check&&check[field]&&check[field][part]!==undefined);
+ const val=(part,v,placeholder)=>`<input class="numfmt check-input" inputmode="decimal" data-check-item="${item.id}" data-check-field="${field}" data-check-part="${part}" value="${inputEntered(part)?formatNum(v):''}" placeholder="${placeholder}">`;
+ if(item.unitType==='Dus')return `<div class="qty-pair">${val('qty',q,'Dus')}${val('pcs',pcs,'Pcs')}</div>`;
+ return val('qty',q,unitName(item));
+}
+function renderComparison(){
+ const date=$('checkDate')?.value||selectedDate(),tags=['Bir','Air','Minyak'];
+ let checked=0,short=0,over=0;
+ const html=tags.map(tag=>{
+  const items=db.items.filter(i=>(i.tag||'Bir')===tag);if(!items.length)return '';
+  const rows=items.map(item=>{
+   const book=totals(item,date),check=checkFor(item.id,date),isDus=item.unitType==='Dus';
+   const good=check?.good||{},q=Number(good.qty||0),pcs=isDus?Number(good.pcs||0):0;
+   const diff=q-book.balance,diffPcs=pcs-(book.balancePcs||0);
+   const recorded=hasGoodEntry(check);
+   const differs=isDus?(diff!==0||diffPcs!==0):(diff!==0);
+   const shortage=diff<0||(isDus&&diff===0&&diffPcs<0);
+   if(recorded&&differs){if(shortage)short++;else over++;}
+   if(recorded)checked++;
+   const cls=!recorded?'':!differs?'diff-good':shortage?'diff-short':'diff-over';
+   const status=!recorded?'Belum dihitung':!differs?'Sesuai':shortage?'Kurang':'Lebih';
+   const pair=(a,b)=>isDus?`${fmt(a)} Dus<br><small>${fmt(b)} pcs</small>`:`${fmt(a)} ${esc(unitName(item))}`;
+   return `<tr data-comparison-row="${item.id}">
+    <td><b>${esc(item.code||'')}</b><br>${esc(item.name)}</td>
+    <td class="num">${pair(book.balance,book.balancePcs||0)}</td>
+    <td class="qty-cell">${checkQtyText(item,'good',check)}</td>
+    <td class="num"><b class="diff-live ${cls}" data-live-total="${item.id}">${recorded?pair(q,pcs):'—'}</b></td>
+    <td class="num ${cls}" data-live-diff="${item.id}">${recorded?pair(diff,diffPcs):'—'}</td>
+    <td class="num diff-short" data-live-short="${item.id}">${recorded&&shortage?pair(Math.max(0,-diff),Math.max(0,-diffPcs)):'—'}</td>
+    <td><span class="check-status ${cls}" data-live-status="${item.id}">${status}</span></td>
+    <td><input class="diff-note" data-check-note="${item.id}" value="${esc(check?.note||'')}" placeholder="Catatan (opsional)"></td>
+   </tr>`;
+  }).join('');
+  return `<div class="card tag-section tag-${tag.toLowerCase()}"><h2>${tag==='Bir'?'🍺':tag==='Air'?'💧':'🛢️'} Perbandingan ${tag}</h2><div class="tablewrap"><table class="comparison-table"><thead><tr><th>Barang</th><th>Stok menurut catatan</th><th>Fisik layak (isi di sini)</th><th>Total fisik layak</th><th>Selisih</th><th>Indikasi kurang</th><th>Status</th><th>Catatan opsional</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+ }).join('');
+ $('comparisonArea').innerHTML=html||'<div class="card empty">Belum ada barang untuk diperiksa.</div>';
+ $('checkCount').textContent=checked;$('checkShort').textContent=short;$('checkOver').textContent=over;
+}
+function updateComparisonRow(itemId){
+ const item=itemBy(itemId),date=$('checkDate').value||selectedDate();if(!item)return;
+ const check=checkFor(itemId,date),book=totals(item,date),isDus=item.unitType==='Dus';
+ const q=Number(check?.good?.qty||0),pcs=isDus?Number(check?.good?.pcs||0):0;
+ const diff=q-book.balance,diffPcs=pcs-(book.balancePcs||0);
+ const recorded=hasGoodEntry(check);
+ const differs=isDus?(diff!==0||diffPcs!==0):(diff!==0),shortage=diff<0||(isDus&&diff===0&&diffPcs<0);
+ const cls=!recorded?'':!differs?'diff-good':shortage?'diff-short':'diff-over';
+ const status=!recorded?'Belum dihitung':!differs?'Sesuai':shortage?'Kurang':'Lebih';
+ const pair=(a,b)=>isDus?`${fmt(a)} Dus<br><small>${fmt(b)} pcs</small>`:`${fmt(a)} ${esc(unitName(item))}`;
+ const total=document.querySelector(`[data-live-total="${itemId}"]`),delta=document.querySelector(`[data-live-diff="${itemId}"]`),lost=document.querySelector(`[data-live-short="${itemId}"]`),badge=document.querySelector(`[data-live-status="${itemId}"]`);
+ if(total){total.innerHTML=recorded?pair(q,pcs):'—';total.className='diff-live '+cls;}
+ if(delta){delta.innerHTML=recorded?pair(diff,diffPcs):'—';delta.className='num '+cls;}
+ if(lost){lost.innerHTML=recorded&&shortage?pair(Math.max(0,-diff),Math.max(0,-diffPcs)):'—';}
+ if(badge){badge.textContent=status;badge.className='check-status '+cls;}
+ const tr=document.querySelector(`[data-comparison-row="${itemId}"]`);if(tr)tr.classList.toggle('changed-stock',recorded&&differs);
+ let checked=0,short=0,over=0;
+ db.items.forEach(i=>{const c=checkFor(i.id,date);if(hasGoodEntry(c)){checked++;const b=totals(i,date),g=c.good||{},dq=Number(g.qty||0)-b.balance,dp=Number(g.pcs||0)-(b.balancePcs||0),bad=dq<0||(i.unitType==='Dus'&&dq===0&&dp<0);if(dq!==0||(i.unitType==='Dus'&&dp!==0)){if(bad)short++;else over++;}}});
+ $('checkCount').textContent=checked;$('checkShort').textContent=short;$('checkOver').textContent=over;
+}
+function renderCondition(){
+ const date=$('conditionDate')?.value||selectedDate(),tags=['Bir','Air','Minyak'];
+ const html=tags.map(tag=>{
+  const items=db.items.filter(i=>(i.tag||'Bir')===tag);if(!items.length)return '';
+  const rows=items.map(item=>{
+   const c=checkFor(item.id,date);
+   return `<tr><td><b>${esc(item.code||'')}</b><br>${esc(item.name)}</td><td>${checkQtyText(item,'damaged',c)}</td><td>${checkQtyText(item,'expired',c)}</td><td>${checkQtyText(item,'returns',c)}</td><td><input class="diff-note" data-condition-note="${item.id}" value="${esc(c?.conditionNote||'')}" placeholder="Catatan kondisi (opsional)"></td></tr>`;
+  }).join('');
+  return `<div class="card tag-section tag-${tag.toLowerCase()}"><h2>${tag==='Bir'?'🍺':tag==='Air'?'💧':'🛢️'} Kondisi ${tag}</h2><div class="tablewrap"><table class="condition-table"><thead><tr><th>Barang</th><th>Rusak / cacat</th><th>Kadaluarsa</th><th>Di area retur</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+ }).join('');
+ $('conditionArea').innerHTML=html||'<div class="card empty">Belum ada barang.</div>';
+}
+function saveCheckInput(input){
+ const item=itemBy(input.dataset.checkItem);if(!item)return;
+ const date=$('checkDate').value||today(),record=ensureCheck(item,date),field=input.dataset.checkField,part=input.dataset.checkPart;
+ if(!record[field])record[field]={qty:0,pcs:0};
+ record[field][part]=parseNum(input.value);
+ if(field==='good'){
+   if(!record.goodInput)record.goodInput={qty:false,pcs:false};
+   record.goodInput[part]=input.value.trim()!=='';
+   record.goodEntered=Object.values(record.goodInput).some(Boolean);
+   record.officer=$('checkOfficer').value.trim();
+ }
+ if(field==='damaged'||field==='expired'||field==='returns')record[field][part]=parseNum(input.value);
+ safeStorage.setItem(KEY,JSON.stringify(db));
+ if(field==='good')updateComparisonRow(item.id);else renderCondition();
+}
+function saveConditionInput(input){
+ const item=itemBy(input.dataset.checkItem);if(!item)return;
+ const date=$('conditionDate').value||today(),record=ensureCheck(item,date);
+ const field=input.dataset.checkField,part=input.dataset.checkPart;
+ if(!record[field])record[field]={qty:0,pcs:0};
+ record[field][part]=parseNum(input.value);
+ record.conditionOfficer=$('conditionOfficer').value.trim();
+ safeStorage.setItem(KEY,JSON.stringify(db));
+}
+function saveStockCheck(){renderComparison();}
+function clearStockCheck(){
+ const date=$('checkDate').value||today();
+ if(!confirm('Hapus seluruh hasil pemeriksaan stok pada tanggal ini?'))return;
+ db.stockChecks=db.stockChecks.filter(x=>x.date!==date);
+ save();
+}
+function renderAll(){renderSelects();renderStock();renderTransactions();renderItems();renderPeople();renderReport();renderLoans();if($('comparisonArea'))renderComparison();if($('conditionArea'))renderCondition();document.querySelectorAll('input.numfmt').forEach(el=>{if(el.value)el.value=formatNum(parseNum(el.value))})}
+function editItem(id){let i=itemBy(id);if(!i)return;editingItem=id;$('itemName').value=i.name;$('itemCode').value=i.code||'';$('itemTag').value=i.tag||'Bir';$('itemUnit').value=unitName(i);$('itemStartQty').value=formatNum(i.startQty||0);$('itemStartPcs').value=formatNum(i.startPcsQty||0);$('itemStartPcsWrap').style.display=i.unitType==='Dus'?'block':'none';$('saveItem').textContent='Simpan perubahan barang';$('cancelItemEdit').style.display='inline-block';document.querySelector('[data-tab="barang"]').click();$('itemName').focus()}
+function editPerson(id){let p=personBy(id);if(!p)return;editingPerson=id;$('personName').value=p.name;$('personRole').value=p.role;$('personHelper').value=p.helper||'';$('personItem').value=p.itemId||'';$('personQty').value=p.qty?formatNum(p.qty):'';if(p.itemId){let i=itemBy(p.itemId);$('personUnit').innerHTML=i&&i.unitType==='Dus'?'<option>Dus</option><option>Bijian/Picisan</option>':`<option>${esc(i?.unitType||'Dus')}</option>`}$('personUnit').value=p.unit||'Dus';$('savePerson').textContent='Simpan perubahan';$('cancelPersonEdit').style.display='inline-block';document.querySelector('[data-tab="armada"]').click();$('personName').focus()}
+function editTx(id){let t=db.tx.find(x=>x.id===id);if(!t)return;editingTx=id;$('trxDate').value=t.date;$('trxType').value=t.type;$('trxItem').value=t.itemId;setTrxUnitForItem(t.itemId);$('trxUnit').value=t.unit||unitName(itemBy(t.itemId));$('trxQty').value=formatNum(t.qty);$('trxDriver').value=t.driverId||'';$('trxHelper').value=t.helperName||(t.helperId?personBy(t.helperId)?.name:'')||'';$('trxOwner').value=t.owner||'';$('trxNote').value=t.note||'';$('trxDirection').value=t.direction||'out';let linked=db.tx.find(x=>x.type==='kirimTitipan'&&x.parentTxId===id);$('carryTitipan').checked=!!linked;renderTitipan();$('carryTitipanSelect').value=linked?.titipanId||'';$('carryTitipanQty').value=linked?formatNum(linked.qty):'';updateCarryTitipanDetails();$('saveTrx').textContent='Simpan perubahan transaksi';$('trxEditNote').style.display='inline';document.querySelector('[data-tab="transaksi"]').click();syncTrxFields();$('trxItem').onchange=()=>setTrxUnitForItem($('trxItem').value);$('trxDate').focus()}
+function cancelItemEdit(){editingItem=null;['itemName','itemCode','itemStartQty','itemStartPcs'].forEach(id=>$(id).value='');$('saveItem').textContent='Tambah barang';$('cancelItemEdit').style.display='none';}
+function cancelPersonEdit(){editingPerson=null;['personName','personHelper','personQty'].forEach(id=>$(id).value='');$('savePerson').textContent='Tambah ke daftar';$('cancelPersonEdit').style.display='none';}
+function cancelTxEdit(){editingTx=null;$('saveTrx').textContent='Simpan transaksi';$('trxEditNote').style.display='none';['trxQty','trxOwner','trxNote','trxHelper','carryTitipanQty','carryTitipanProduct','carryTitipanAvailable'].forEach(id=>$(id).value='');$('trxDriver').value='';$('carryTitipan').checked=false;syncCarryTitipanFields();}
+function syncTrxFields(){let type=$('trxType').value;let showDriver=type==='keluar';$('driverField').style.display=showDriver?'block':'none';$('helperField').style.display=showDriver?'block':'none';$('otherNameField').style.display=(type==='lainnya'||type==='titipan'||type==='masuk')?'block':'none';$('otherDirectionField').style.display=type==='lainnya'?'block':'none';$('carryTitipanCheckField').style.display=showDriver?'block':'none';if(!showDriver){$('carryTitipan').checked=false;}syncCarryTitipanFields();}
+function syncCarryTitipanFields(){let on=$('carryTitipan').checked&&$('trxType').value==='keluar';['carryTitipanSelectField','carryTitipanProductField','carryTitipanAvailableField','carryTitipanQtyField'].forEach(id=>$(id).style.display=on?'block':'none');if(on)renderTitipan();else{if($('carryTitipanProduct'))$('carryTitipanProduct').value='';if($('carryTitipanAvailable'))$('carryTitipanAvailable').value='';}}
+function delTx(id){if(confirm('Hapus transaksi ini?')){db.tx=db.tx.filter(x=>x.id!==id);save()}}
+function delItem(id){if(confirm('Hapus barang ini? Transaksi lama tetap tersimpan tetapi tidak lagi masuk perhitungan.')){db.items=db.items.filter(x=>x.id!==id);save()}}
+function delPerson(id){if(confirm('Hapus nama ini dari daftar?')){db.people=db.people.filter(x=>x.id!==id);save()}}
+function updateItem(id){let i=itemBy(id);i.tag=$('tag_'+id).value;i.unitType=$('unit_'+id).value;i.startQty=Math.max(0,parseNum($('sq_'+id).value)||0);i.startPcsQty=i.unitType==='Dus'?Math.max(0,parseNum($('spq_'+id)?.value)||0):0;i.code=$('code_'+id).value.trim();save();}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='rekap')renderReport();if(b.dataset.tab==='perbandingan')renderComparison();if(b.dataset.tab==='kondisi')renderCondition()}));
+$('tanggal').value=today();$('trxDate').value=today();$('reportDate').value=today();$('checkDate').value=today();$('conditionDate').value=today();syncTrxFields();$('itemUnit').onchange=()=>{$('itemStartPcsWrap').style.display=$('itemUnit').value==='Dus'?'block':'none'};
+$('tanggal').addEventListener('change',()=>{$('trxDate').value=selectedDate();$('reportDate').value=selectedDate();renderAll()});
+$('saveItem').onclick=()=>{let name=$('itemName').value.trim();if(!name)return alert('Isi nama barang.');let data={name,code:$('itemCode').value.trim(),tag:$('itemTag').value,unitType:$('itemUnit').value,startQty:Math.max(0,parseNum($('itemStartQty').value)||0),startPcsQty:$('itemUnit').value==='Dus'?Math.max(0,parseNum($('itemStartPcs').value)||0):0};if(editingItem){Object.assign(itemBy(editingItem),data);editingItem=null;}else db.items.push({id:makeId(),...data});cancelItemEdit();save()};$('cancelItemEdit').onclick=cancelItemEdit;
+$('savePerson').onclick=()=>{let name=$('personName').value.trim();if(!name)return alert('Isi nama sopir atau sales.');let data={name,role:$('personRole').value,helper:$('personHelper').value.trim(),itemId:$('personItem').value,qty:parseNum($('personQty').value)||0,unit:$('personUnit').value};if(editingPerson){Object.assign(personBy(editingPerson),data);editingPerson=null;}else db.people.push({id:makeId(),...data});cancelPersonEdit();save()};$('cancelPersonEdit').onclick=cancelPersonEdit;
+$('saveTrx').onclick=()=>{
+ let type=$('trxType').value,qty=parseNum($('trxQty').value),item=itemBy($('trxItem').value);
+ let carryingOnly=type==='keluar'&&$('carryTitipan').checked;
+ if(!carryingOnly&&!item)return alert('Tambahkan/pilih barang terlebih dahulu.');
+ if(!carryingOnly&&!(qty>0))return alert('Jumlah harus lebih dari 0.');
+ if(carryingOnly&&qty<0)return alert('Jumlah barang tidak boleh negatif.');
+ let cons=null,consQty=0;
+ if(carryingOnly){
+   cons=db.titipan.find(x=>x.id===$('carryTitipanSelect').value);
+   consQty=parseNum($('carryTitipanQty').value);
+   if(!cons||!(consQty>0))return alert('Pilih titipan dan isi jumlah titipan yang dibawa.');
+   if(consQty>sisaTitipan(cons))return alert('Jumlah melebihi sisa titipan '+fmt(sisaTitipan(cons))+' '+cons.unit+'.');
+ }
+ const data={date:$('trxDate').value||today(),type,itemId:item?.id||'',qty:carryingOnly?0:qty,driverId:$('trxDriver').value,helperId:'',helperName:$('trxHelper').value.trim(),unit:item?$('trxUnit').value:'Dus',owner:$('trxOwner').value.trim(),note:$('trxNote').value.trim(),direction:type==='lainnya'?$('trxDirection').value:undefined};
+ let parentId=editingTx||makeId();
+ if(editingTx){
+   db.tx=db.tx.filter(x=>x.id!==editingTx&&x.parentTxId!==editingTx);
+   editingTx=null;
+ }
+ // Catat pengiriman barang reguler hanya jika jumlah barang utama lebih dari nol.
+ if(!carryingOnly||qty>0)db.tx.push({id:parentId,...data});
+ if(cons)db.tx.push({id:makeId(),parentTxId:parentId,date:data.date,type:'kirimTitipan',itemId:cons.itemId,qty:consQty,unit:cons.unit,driverId:data.driverId,helperName:data.helperName,owner:cons.person,note:(carryingOnly?'Pengiriman titipan saja':'Dibawa bersama pengiriman sopir/sales')+(data.note?' · '+data.note:''),titipanId:cons.id});
+ cancelTxEdit();save();
+};
+$('resetTrx').onclick=()=>{cancelTxEdit();['trxQty','trxOwner','trxNote','trxHelper'].forEach(x=>$(x).value='')};
+$('trxType').onchange=syncTrxFields;$('carryTitipan').onchange=syncCarryTitipanFields;$('carryTitipanSelect').onchange=updateCarryTitipanDetails;
+$('trxDriver').onchange=()=>{let p=personBy($('trxDriver').value);if(p){$('trxHelper').value=p.helper||'';if(p.itemId){$('trxItem').value=p.itemId;setTrxUnitForItem(p.itemId);}if(p.qty)$('trxQty').value=formatNum(p.qty);if(p.unit&&p.unit===$('trxUnit').querySelector('option[value="'+p.unit+'"]')?.value)$('trxUnit').value=p.unit;}};
+$('trxItem').onchange=()=>setTrxUnitForItem($('trxItem').value);
+$('loanItem').onchange=()=>setLoanUnitForItem($('loanItem').value);
+$('personItem').onchange=()=>{let i=itemBy($('personItem').value);if(i){$('personUnit').innerHTML=i.unitType==='Dus'?'<option>Dus</option><option>Bijian/Picisan</option>':`<option>${esc(i.unitType)}</option>`;$('personUnit').value=unitName(i);}};
+$('checkDate').onchange=renderComparison;$('conditionDate').value=today();$('conditionDate').onchange=renderCondition;$('checkOfficer').onchange=()=>{db.stockChecks.filter(x=>x.date===($('checkDate').value||today())).forEach(x=>x.officer=$('checkOfficer').value.trim());safeStorage.setItem(KEY,JSON.stringify(db));};$('conditionOfficer').onchange=()=>{db.stockChecks.filter(x=>x.date===($('conditionDate').value||today())).forEach(x=>x.conditionOfficer=$('conditionOfficer').value.trim());safeStorage.setItem(KEY,JSON.stringify(db));};$('comparisonArea').addEventListener('input',e=>{if(e.target.matches('[data-check-item]'))saveCheckInput(e.target);if(e.target.matches('[data-check-note]')){let item=itemBy(e.target.dataset.checkNote),r=item&&ensureCheck(item,$('checkDate').value||today());if(r){r.note=e.target.value;safeStorage.setItem(KEY,JSON.stringify(db));}}});$('conditionArea').addEventListener('input',e=>{if(e.target.matches('[data-check-item]'))saveConditionInput(e.target);if(e.target.matches('[data-condition-note]')){let item=itemBy(e.target.dataset.conditionNote),r=item&&ensureCheck(item,$('conditionDate').value||today());if(r){r.conditionNote=e.target.value;safeStorage.setItem(KEY,JSON.stringify(db));}}});if($('saveStockCheck'))$('saveStockCheck').onclick=saveStockCheck;if($('clearStockCheck'))$('clearStockCheck').onclick=clearStockCheck;
+$('makeReport').onclick=renderReport;$('reportDate').onchange=renderReport;$('reportLocation').onchange=renderReport;
+$('printReport').onclick=()=>{renderReport();window.print()};
+$('csvReport').onclick=()=>{let d=$('reportDate').value||today(),lines=[['Keterangan',...db.items.map(i=>i.code||i.name)],['STOCK AWAL',...db.items.map(i=>totals(i,d).start)]];db.tx.filter(t=>t.date===d).forEach(t=>{let label=typeName(t.type)+' - '+(personBy(t.driverId)?.name||t.owner||'');lines.push([label,...db.items.map(i=>i.id===t.itemId?`${t.qty} ${t.unit}`:'')])});lines.push(['SISA STOK AKHIR',...db.items.map(i=>totals(i,d).balance)]);let csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='rekap-stok-'+d+'.csv';a.click();URL.revokeObjectURL(a.href)};
+$('loanDate').value=today();$('titipanDate').value=today();
+$('titipanItem').onchange=()=>{let it=itemBy($('titipanItem').value),sel=$('titipanUnit');if(!it)return;sel.innerHTML=it.unitType==='Dus'?'<option value="Dus">Dus</option><option value="Bijian/Picisan">Bijian / Picisan</option>':`<option value="${esc(it.unitType)}">${esc(it.unitType)}</option>`;sel.value=it.unitType;};
+$('saveTitipan').onclick=()=>{
+ try{
+  const person=$('titipanPerson').value.trim(),item=itemBy($('titipanItem').value),qty=parseNum($('titipanQty').value);
+  if(!person)return alert('Isi nama pemilik titipan.');
+  if(!item)return alert('Pilih barang titipan.');
+  if(!(qty>0))return alert('Jumlah titipan harus lebih dari 0.');
+  let unit=$('titipanUnit').value||unitName(item);
+  if(item.unitType!=='Dus')unit=item.unitType;
+  const date=$('titipanDate').value||today(),note=$('titipanNote').value.trim();
+  if(editingTitipan){
+   const t=db.titipan.find(x=>x.id===editingTitipan);
+   if(!t)return alert('Data titipan yang diedit tidak ditemukan. Muat ulang halaman lalu coba lagi.');
+   const sent=titipanTerpakai(t);
+   if(t.itemId!==item.id||t.unit!==unit)return alert('Barang dan satuan tidak dapat diubah karena sudah ada riwayat pengiriman.');
+   if(qty<sent)return alert('Jumlah titipan tidak boleh lebih kecil dari jumlah yang sudah dikirim ('+fmt(sent)+').');
+   Object.assign(t,{date,person,itemId:item.id,qty,unit,note});
+   const tx=db.tx.find(x=>x.id===t.txId);
+   if(tx)Object.assign(tx,{date,itemId:item.id,qty,unit,owner:person,note:'Barang titipan masuk gudang'+(note?' · '+note:'')});
+   cancelTitipanEdit();save();alert('Perubahan titipan berhasil disimpan.');return;
+  }
+  const id=makeId(),txId=makeId();
+  db.titipan.push({id,txId,date,person,itemId:item.id,qty,unit,note});
+  db.tx.push({id:txId,date,type:'titipan',itemId:item.id,qty,unit,owner:person,note:'Barang titipan masuk gudang'+(note?' · '+note:''),titipanId:id});
+  cancelTitipanEdit();save();alert('Titipan berhasil disimpan.');
+ }catch(err){console.error(err);alert('Titipan gagal disimpan: '+(err?.message||err));}
+};
+$('cancelTitipanEdit').onclick=cancelTitipanEdit;
+$('saveLoan').onclick=()=>{
+ try{
+  const person=$('loanPerson').value.trim(),item=itemBy($('loanItem').value),qty=parseNum($('loanQty').value);
+  const amount=parseNum($('loanAmount').value)||0,paid=parseNum($('loanPaid').value)||0;
+  if(!person)return alert('Isi nama peminjam.');
+  if(!item)return alert('Pilih barang.');
+  if(!(qty>0))return alert('Jumlah harus lebih dari 0.');
+  if(amount<0||paid<0)return alert('Tagihan dan pembayaran tidak boleh negatif.');
+  if(paid>amount&&amount>0)return alert('Pembayaran tidak boleh melebihi tagihan.');
+  const date=$('loanDate').value||today(),unit=$('loanUnit').value||unitName(item),note=$('loanNote').value.trim();
+  if(editingLoan){
+   const l=db.loans.find(x=>x.id===editingLoan);
+   if(!l)return alert('Data peminjaman yang diedit tidak ditemukan. Muat ulang halaman lalu coba lagi.');
+   Object.assign(l,{date,person,itemId:item.id,qty,unit,amount,paid,note});
+   const tx=db.tx.find(x=>x.id===l.txId);
+   if(tx)Object.assign(tx,{date,type:'pinjam',itemId:item.id,qty,unit,owner:person,note:'Dipinjam / belum dibayar'+(note?' · '+note:'')});
+   cancelLoanEdit();save();alert('Perubahan peminjaman berhasil disimpan.');return;
+  }
+  const id=makeId(),txId=makeId();
+  db.loans.push({id,txId,date,person,itemId:item.id,qty,unit,amount,paid,note});
+  db.tx.push({id:txId,date,type:'pinjam',itemId:item.id,qty,unit,driverId:'',helperId:'',helperName:'',owner:person,note:'Dipinjam / belum dibayar'+(note?' · '+note:'')});
+  cancelLoanEdit();save();alert('Peminjaman berhasil disimpan. Stok sudah dikurangi.');
+ }catch(err){console.error(err);alert('Peminjaman gagal disimpan: '+(err?.message||err));}
+};
+$('cancelLoanEdit').onclick=cancelLoanEdit;
+function downloadJsonBackup(){
+ const payload={app:'STOK GUDANG PT BINTANG BALI INDAH',version:3,exportedAt:new Date().toISOString(),data:db};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='backup-stok-gudang-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$('exportJson').onclick=downloadJsonBackup;
+$('saveOfflineBtn').onclick=downloadJsonBackup;
+$('loadOfflineBtn').onclick=()=>$('importJson').click();
+
+// === GOOGLE DRIVE MELALUI GOOGLE APPS SCRIPT ===
+// Setelah deploy Apps Script sebagai Web App, tempel URL /exec di bawah.
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyEBjD6EcB-DUdEr7kqOo_3MxqdS6XznVsIn8vnJZaTjTN_qAGaJbYUl_4L9QsLZbc/exec';
+// Samakan kunci ini dengan BACKUP_KEY di kode Apps Script.
+const APPS_SCRIPT_KEY='bombom18';
+function validateDriveData(incoming){
+ if(!incoming||!Array.isArray(incoming.items)||!Array.isArray(incoming.people)||!Array.isArray(incoming.tx))
+  throw new Error('Struktur JSON dari Drive tidak sesuai.');
+ return {items:incoming.items,people:incoming.people,tx:incoming.tx,
+  loans:Array.isArray(incoming.loans)?incoming.loans:[],
+  titipan:Array.isArray(incoming.titipan)?incoming.titipan:[],
+  stockChecks:Array.isArray(incoming.stockChecks)?incoming.stockChecks:[],
+  settings:incoming.settings||{location:'Gudang Bintang'}};
+}
+function checkAppsScriptConfig(){
+ if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.startsWith('TEMPEL_')) throw new Error('URL Web App Apps Script belum diisi pada konstanta APPS_SCRIPT_URL.');
+ if(!APPS_SCRIPT_KEY||APPS_SCRIPT_KEY.startsWith('GANTI_')) throw new Error('Kunci Apps Script belum diganti. Samakan dengan BACKUP_KEY di Apps Script.');
+}
+async function saveToDrive(){
+ checkAppsScriptConfig();
+ const payload={app:'STOK GUDANG PT BINTANG BALI INDAH',version:3,exportedAt:new Date().toISOString(),data:db};
+ const iframe=document.createElement('iframe');iframe.name='driveSaveFrame_'+Date.now();iframe.style.display='none';document.body.appendChild(iframe);
+ const form=document.createElement('form');form.method='POST';form.action=APPS_SCRIPT_URL;form.target=iframe.name;form.style.display='none';
+ const fields={action:'save',key:APPS_SCRIPT_KEY,payload:JSON.stringify(payload),frame:iframe.name};
+ Object.entries(fields).forEach(([name,value])=>{const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.appendChild(input);});
+ document.body.appendChild(form);
+ try{
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>{cleanup();reject(new Error('Apps Script tidak mengirim konfirmasi kembali. Perbarui deployment Web App setelah mengganti Code.gs (Deploy > Manage deployments > Edit > New version), pastikan akses Anyone, lalu coba lagi.'));},30000);
+   const cleanup=()=>{clearTimeout(timer);window.removeEventListener('message',onMessage);};
+   const onMessage=e=>{if(e.data&&e.data.type==='STOK_GUDANG_DRIVE_SAVE'&&e.data.frame===iframe.name){cleanup();if(e.data.ok)resolve();else reject(new Error(e.data.message||'Apps Script gagal menyimpan data.'));}};
+   window.addEventListener('message',onMessage);
+   form.submit();
+  });
+  alert('Berhasil! Data gudang sudah disimpan ke folder Google Drive sebagai backup-stok-gudang.json.');
+ }finally{form.remove();iframe.remove();}
+}
+function loadFromDrive(options={}){
+ checkAppsScriptConfig();
+ return new Promise((resolve,reject)=>{
+  const callback='stokGudangLoad_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const script=document.createElement('script');let timer;
+  const cleanup=()=>{clearTimeout(timer);delete window[callback];script.remove();};
+  window[callback]=result=>{
+   cleanup();
+   try{
+    if(!result||!result.ok)throw new Error(result?.message||'Gagal mengambil data dari Drive.');
+    if(!result.data)throw new Error('File backup-stok-gudang.json belum ada. Klik Simpan di Data Drive terlebih dahulu.');
+    if(!options.auto && !confirm('Muat data terbaru dari Google Drive? Semua data yang saat ini ada di aplikasi/browser akan diganti. Sebaiknya simpan cadangan terlebih dahulu.')){resolve();return;}
+    db=validateDriveData(result.data.data||result.data);save();
+    if(!options.auto) alert('Data berhasil dimuat dari Google Drive.');
+    resolve();
+   }catch(err){reject(err);}
+  };
+  timer=setTimeout(()=>{cleanup();reject(new Error('Waktu tunggu habis. Periksa URL deployment Apps Script dan koneksi internet.'));},30000);
+  script.onerror=()=>{cleanup();reject(new Error('Tidak dapat menghubungi Apps Script. Pastikan URL /exec benar dan Web App sudah dideploy.'));};
+  script.src=APPS_SCRIPT_URL+'?action=load&key='+encodeURIComponent(APPS_SCRIPT_KEY)+'&callback='+encodeURIComponent(callback)+'&t='+Date.now();
+  document.body.appendChild(script);
+ });
+}
+function showDriveLoading(title,desc){
+ $('driveLoadingTitle').textContent=title;
+ $('driveLoadingDesc').textContent=desc||'Mohon tunggu, jangan tutup halaman ini.';
+ $('driveLoadingOverlay').classList.add('show');document.body.classList.add('drive-busy');
+}
+function hideDriveLoading(){
+ $('driveLoadingOverlay').classList.remove('show');document.body.classList.remove('drive-busy');
+}
+$('saveDriveBtn').onclick=async()=>{
+ if(!confirm('Simpan seluruh data gudang saat ini ke Google Drive? Backup yang lama akan diperbarui.'))return;
+ const b=$('saveDriveBtn');b.disabled=true;
+ showDriveLoading('Menyimpan data ke Google Drive...','Sedang membuat atau memperbarui backup-stok-gudang.json.');
+ try{await saveToDrive();}
+ catch(e){alert('Gagal menyimpan ke Drive: '+e.message);}
+ finally{hideDriveLoading();b.disabled=false;}
+};
+$('loadDriveBtn').onclick=async()=>{
+ const b=$('loadDriveBtn');b.disabled=true;
+ showDriveLoading('Memuat data dari Google Drive...','Sedang mengambil backup terbaru.');
+ try{await loadFromDrive();}
+ catch(e){alert('Gagal memuat dari Drive: '+e.message);}
+ finally{hideDriveLoading();b.disabled=false;}
+};
+$('importJson').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let parsed=JSON.parse(await file.text());let incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.items)||!Array.isArray(incoming.people)||!Array.isArray(incoming.tx))throw new Error('Struktur file tidak sesuai.');if(!confirm('Muat file ini? Semua data saat ini akan diganti.')){e.target.value='';return;}db={items:incoming.items,people:incoming.people,tx:incoming.tx,loans:Array.isArray(incoming.loans)?incoming.loans:[],titipan:Array.isArray(incoming.titipan)?incoming.titipan:[],stockChecks:Array.isArray(incoming.stockChecks)?incoming.stockChecks:[],settings:incoming.settings||{location:'Gudang Bintang'}};save();alert('Data JSON berhasil dimuat.');}catch(err){alert('Gagal memuat JSON: '+err.message);}e.target.value='';};
+renderAll();
+// Saat aplikasi dibuka, otomatis ambil data terakhir dari Google Drive.
+// Jika file backup belum tersedia atau koneksi gagal, data lokal tetap digunakan.
+(async()=>{
+ const b=$('loadDriveBtn');if(b)b.disabled=true;
+ showDriveLoading('Memuat data awal...','Mengambil data terakhir dari Google Drive.');
+ try{await loadFromDrive({auto:true});}
+ catch(e){console.warn('Auto-muat Google Drive gagal:',e);alert('Data Google Drive belum berhasil dimuat. Aplikasi tetap menggunakan data lokal pada perangkat ini.\n\nDetail: '+e.message);}
+ finally{hideDriveLoading();if(b)b.disabled=false;}
+})();
+</script>
+</body></html>
